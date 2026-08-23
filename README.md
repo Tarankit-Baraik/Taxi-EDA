@@ -1,9 +1,9 @@
 ## NYC-Urban-Mobility-EDA 🚕
-### NYC 2025 Yellow Taxi 🚖 — Data Quality, Mobility & Anomaly Analysis 
+### NYC 2025 Yellow Taxi 🚖 - Data Quality, Mobility & Anomaly Analysis 
 #### Multidimensional Urban Mobility & Financial EDA 
 End-to-end analysis of 12 months (48.7M raw trips) of NYC Yellow Taxi records: data
 quality auditing, mobility and demand patterns, financial and payment behavior,
-geospatial concentration, and statistical anomaly detection — consolidated into a
+geospatial concentration, and statistical anomaly detection - consolidated into a
 single analytical narrative with business recommendations.
 
 ## What this project does 🔍
@@ -87,7 +87,7 @@ pip install -r requirements.txt
 
 **3. Add the data**
 
-No manual download needed — `src/data_loader.py` fetches each month directly from the
+No manual download needed - `src/data_loader.py` fetches each month directly from the
 NYC TLC CloudFront source on first use and caches it under `data/raw/`. To pre-populate
 the cache instead, run:
 
@@ -102,7 +102,7 @@ cd notebooks
 jupyter notebook
 ```
 
-Run `01` through `06` sequentially — each later notebook assumes the cleaning rules
+Run `01` through `06` sequentially - each later notebook assumes the cleaning rules
 established in `01` and, in places, references figures from earlier notebooks. Each
 notebook processes one month at a time (load → clean → feature-engineer → aggregate →
 discard) rather than holding the full year in memory at once, so no step requires more
@@ -111,7 +111,7 @@ than a few GB of RAM.
 **5.📤 Outputs**
 
 Aggregated CSVs land in `data/processed/`; charts land in `data/outputs/`. Notebook 06
-is the final deliverable — its last section is a self-contained summary of every
+is the final deliverable - its last section is a self-contained summary of every
 finding across the project.
 
 ## Data source 🗃️
