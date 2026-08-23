@@ -35,6 +35,13 @@ cross-validated set of findings:
 │   ├── 04_financial_payment_eda.ipynb
 │   ├── 05_geospatial_mobility_analysis.ipynb
 │   └── 06_anomaly_analysis_and_insights.ipynb
+├── html_rendered_notebooks/
+│   ├── 01_data_ingestion_quality.html
+│   ├── 02_monthly_mobility_analysis.html
+│   ├── 03_full_year_mobility_eda.html
+│   ├── 04_financial_payment_eda.html
+│   ├── 05_geospatial_mobility_analysis.html
+│   └── 06_anomaly_analysis_and_insights.html
 ├── src/
 │   ├── data_loader.py          # load_month, load_zone_lookup, load_zone_shapes
 │   ├── preprocessing.py        # clean_trips
