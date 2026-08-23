@@ -20,13 +20,11 @@ cross-validated set of findings:
 | 05 | `geospatial_mobility_analysis.ipynb` | Where demand concentrates: pickup/dropoff hotspots, origin-destination flows, zone-level economics, weekday/weekend zone mix. |
 | 06 | `anomaly_analysis_and_insights.ipynb` | Statistical outlier detection (IQR + multivariate), geographic/temporal clustering of anomalies, and the final cross-notebook Analytical Story. |
 
-📌 **Key results:** 43,921,426 trips after cleaning (90.15% retention); demand peaks in
-May and troughs in August; distance explains only 1.1% of fare variance linearly
-(R² = 0.011) despite a strong monotonic relationship (Spearman ρ = 0.871); Manhattan
-accounts for 86% of pickups; 15.24% of trips are flagged by at least one anomaly rule,
-with airport zones (JFK, LaGuardia) flagged at 90%+ due to a citywide distance
-threshold that doesn't account for legitimately long airport trips. Full findings are
-in Notebook 06, Section 8.
+📌 **Key results:** 
+- 43,921,426 trips after cleaning (90.15% retention); demand peaks in May and troughs in August;
+- distance explains only 1.1% of fare variance linearly (R² = 0.011) despite a strong monotonic relationship (Spearman ρ = 0.871);
+- Manhattan accounts for 86% of pickups; 15.24% of trips are flagged by at least one anomaly rule, with airport zones (JFK, LaGuardia) flagged at 90%+ due to a citywide distance threshold that doesn't account for legitimately long airport trips.
+- Full findings are in Notebook 06, Section 8.
 
 ## 📁 Repository structure
 ```
