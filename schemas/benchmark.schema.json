@@ -1,0 +1,869 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "benchmark",
+ "type": "object",
+ "properties": {
+  "zones": {
+   "type": "integer",
+   "minimum": 0
+  },
+  "hours": {
+   "type": "integer",
+   "minimum": 0
+  },
+  "arms": {
+   "type": "object",
+   "properties": {
+    "naive": {
+     "type": "object",
+     "properties": {
+      "rmse": {
+       "type": "number",
+       "minimum": 0
+      },
+      "mae": {
+       "type": "number",
+       "minimum": 0
+      },
+      "smape": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 200
+      },
+      "wape": {
+       "type": "number",
+       "minimum": 0
+      },
+      "bias_pct": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "rmse",
+      "mae",
+      "smape",
+      "wape",
+      "bias_pct"
+     ],
+     "additionalProperties": false
+    },
+    "raw": {
+     "type": "object",
+     "properties": {
+      "rmse": {
+       "type": "number",
+       "minimum": 0
+      },
+      "mae": {
+       "type": "number",
+       "minimum": 0
+      },
+      "smape": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 200
+      },
+      "wape": {
+       "type": "number",
+       "minimum": 0
+      },
+      "bias_pct": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "rmse",
+      "mae",
+      "smape",
+      "wape",
+      "bias_pct"
+     ],
+     "additionalProperties": false
+    },
+    "strict": {
+     "type": "object",
+     "properties": {
+      "rmse": {
+       "type": "number",
+       "minimum": 0
+      },
+      "mae": {
+       "type": "number",
+       "minimum": 0
+      },
+      "smape": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 200
+      },
+      "wape": {
+       "type": "number",
+       "minimum": 0
+      },
+      "bias_pct": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "rmse",
+      "mae",
+      "smape",
+      "wape",
+      "bias_pct"
+     ],
+     "additionalProperties": false
+    },
+    "count_aware": {
+     "type": "object",
+     "properties": {
+      "rmse": {
+       "type": "number",
+       "minimum": 0
+      },
+      "mae": {
+       "type": "number",
+       "minimum": 0
+      },
+      "smape": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 200
+      },
+      "wape": {
+       "type": "number",
+       "minimum": 0
+      },
+      "bias_pct": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "rmse",
+      "mae",
+      "smape",
+      "wape",
+      "bias_pct"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "naive",
+    "raw",
+    "strict",
+    "count_aware"
+   ],
+   "additionalProperties": false
+  },
+  "arms_vs_all_records": {
+   "type": "object",
+   "properties": {
+    "naive": {
+     "type": "object",
+     "properties": {
+      "rmse": {
+       "type": "number",
+       "minimum": 0
+      },
+      "mae": {
+       "type": "number",
+       "minimum": 0
+      },
+      "smape": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 200
+      },
+      "wape": {
+       "type": "number",
+       "minimum": 0
+      },
+      "bias_pct": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "rmse",
+      "mae",
+      "smape",
+      "wape",
+      "bias_pct"
+     ],
+     "additionalProperties": false
+    },
+    "raw": {
+     "type": "object",
+     "properties": {
+      "rmse": {
+       "type": "number",
+       "minimum": 0
+      },
+      "mae": {
+       "type": "number",
+       "minimum": 0
+      },
+      "smape": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 200
+      },
+      "wape": {
+       "type": "number",
+       "minimum": 0
+      },
+      "bias_pct": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "rmse",
+      "mae",
+      "smape",
+      "wape",
+      "bias_pct"
+     ],
+     "additionalProperties": false
+    },
+    "strict": {
+     "type": "object",
+     "properties": {
+      "rmse": {
+       "type": "number",
+       "minimum": 0
+      },
+      "mae": {
+       "type": "number",
+       "minimum": 0
+      },
+      "smape": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 200
+      },
+      "wape": {
+       "type": "number",
+       "minimum": 0
+      },
+      "bias_pct": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "rmse",
+      "mae",
+      "smape",
+      "wape",
+      "bias_pct"
+     ],
+     "additionalProperties": false
+    },
+    "count_aware": {
+     "type": "object",
+     "properties": {
+      "rmse": {
+       "type": "number",
+       "minimum": 0
+      },
+      "mae": {
+       "type": "number",
+       "minimum": 0
+      },
+      "smape": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 200
+      },
+      "wape": {
+       "type": "number",
+       "minimum": 0
+      },
+      "bias_pct": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "rmse",
+      "mae",
+      "smape",
+      "wape",
+      "bias_pct"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "naive",
+    "raw",
+    "strict",
+    "count_aware"
+   ],
+   "additionalProperties": false
+  },
+  "differences": {
+   "type": "object",
+   "properties": {
+    "raw_vs_naive": {
+     "type": "object",
+     "properties": {
+      "rmse": {
+       "type": "object",
+       "properties": {
+        "diff": {
+         "type": "number"
+        },
+        "low": {
+         "type": "number"
+        },
+        "high": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "diff",
+        "low",
+        "high"
+       ],
+       "additionalProperties": false
+      },
+      "mae": {
+       "type": "object",
+       "properties": {
+        "diff": {
+         "type": "number"
+        },
+        "low": {
+         "type": "number"
+        },
+        "high": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "diff",
+        "low",
+        "high"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "required": [
+      "rmse",
+      "mae"
+     ],
+     "additionalProperties": false
+    },
+    "strict_vs_raw": {
+     "type": "object",
+     "properties": {
+      "rmse": {
+       "type": "object",
+       "properties": {
+        "diff": {
+         "type": "number"
+        },
+        "low": {
+         "type": "number"
+        },
+        "high": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "diff",
+        "low",
+        "high"
+       ],
+       "additionalProperties": false
+      },
+      "mae": {
+       "type": "object",
+       "properties": {
+        "diff": {
+         "type": "number"
+        },
+        "low": {
+         "type": "number"
+        },
+        "high": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "diff",
+        "low",
+        "high"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "required": [
+      "rmse",
+      "mae"
+     ],
+     "additionalProperties": false
+    },
+    "count_aware_vs_raw": {
+     "type": "object",
+     "properties": {
+      "rmse": {
+       "type": "object",
+       "properties": {
+        "diff": {
+         "type": "number"
+        },
+        "low": {
+         "type": "number"
+        },
+        "high": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "diff",
+        "low",
+        "high"
+       ],
+       "additionalProperties": false
+      },
+      "mae": {
+       "type": "object",
+       "properties": {
+        "diff": {
+         "type": "number"
+        },
+        "low": {
+         "type": "number"
+        },
+        "high": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "diff",
+        "low",
+        "high"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "required": [
+      "rmse",
+      "mae"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "raw_vs_naive",
+    "strict_vs_raw",
+    "count_aware_vs_raw"
+   ],
+   "additionalProperties": false
+  },
+  "horizons": {
+   "type": "object",
+   "properties": {
+    "naive": {
+     "type": "object",
+     "properties": {
+      "rmse": {
+       "type": "number",
+       "minimum": 0
+      },
+      "mae": {
+       "type": "number",
+       "minimum": 0
+      },
+      "smape": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 200
+      },
+      "wape": {
+       "type": "number",
+       "minimum": 0
+      },
+      "bias_pct": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "rmse",
+      "mae",
+      "smape",
+      "wape",
+      "bias_pct"
+     ],
+     "additionalProperties": false
+    },
+    "h1": {
+     "type": "object",
+     "properties": {
+      "rmse": {
+       "type": "number",
+       "minimum": 0
+      },
+      "mae": {
+       "type": "number",
+       "minimum": 0
+      },
+      "smape": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 200
+      },
+      "wape": {
+       "type": "number",
+       "minimum": 0
+      },
+      "bias_pct": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "rmse",
+      "mae",
+      "smape",
+      "wape",
+      "bias_pct"
+     ],
+     "additionalProperties": false
+    },
+    "h24": {
+     "type": "object",
+     "properties": {
+      "rmse": {
+       "type": "number",
+       "minimum": 0
+      },
+      "mae": {
+       "type": "number",
+       "minimum": 0
+      },
+      "smape": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 200
+      },
+      "wape": {
+       "type": "number",
+       "minimum": 0
+      },
+      "bias_pct": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "rmse",
+      "mae",
+      "smape",
+      "wape",
+      "bias_pct"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "naive",
+    "h1",
+    "h24"
+   ],
+   "additionalProperties": false
+  },
+  "segments": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "group": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "naive": {
+      "type": "object",
+      "properties": {
+       "rmse": {
+        "type": "number",
+        "minimum": 0
+       },
+       "mae": {
+        "type": "number",
+        "minimum": 0
+       },
+       "smape": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 200
+       },
+       "wape": {
+        "type": "number",
+        "minimum": 0
+       },
+       "bias_pct": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "rmse",
+       "mae",
+       "smape",
+       "wape",
+       "bias_pct"
+      ],
+      "additionalProperties": false
+     },
+     "h1": {
+      "type": "object",
+      "properties": {
+       "rmse": {
+        "type": "number",
+        "minimum": 0
+       },
+       "mae": {
+        "type": "number",
+        "minimum": 0
+       },
+       "smape": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 200
+       },
+       "wape": {
+        "type": "number",
+        "minimum": 0
+       },
+       "bias_pct": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "rmse",
+       "mae",
+       "smape",
+       "wape",
+       "bias_pct"
+      ],
+      "additionalProperties": false
+     },
+     "h24": {
+      "type": "object",
+      "properties": {
+       "rmse": {
+        "type": "number",
+        "minimum": 0
+       },
+       "mae": {
+        "type": "number",
+        "minimum": 0
+       },
+       "smape": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 200
+       },
+       "wape": {
+        "type": "number",
+        "minimum": 0
+       },
+       "bias_pct": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "rmse",
+       "mae",
+       "smape",
+       "wape",
+       "bias_pct"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "required": [
+     "group",
+     "name",
+     "naive",
+     "h1",
+     "h24"
+    ],
+    "additionalProperties": false
+   },
+   "minItems": 1
+  },
+  "intervals": {
+   "type": "object",
+   "properties": {
+    "h1": {
+     "type": "object",
+     "properties": {
+      "target_pct": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 100
+      },
+      "coverage_pct": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 100
+      },
+      "uncalibrated_pct": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 100
+      },
+      "mean_width": {
+       "type": "number",
+       "minimum": 0
+      },
+      "by_tier": {
+       "type": "object",
+       "additionalProperties": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100
+       },
+       "minProperties": 1
+      },
+      "holidays_pct": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 100
+      }
+     },
+     "required": [
+      "target_pct",
+      "coverage_pct",
+      "uncalibrated_pct",
+      "mean_width",
+      "by_tier",
+      "holidays_pct"
+     ],
+     "additionalProperties": false
+    },
+    "h24": {
+     "type": "object",
+     "properties": {
+      "target_pct": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 100
+      },
+      "coverage_pct": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 100
+      },
+      "uncalibrated_pct": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 100
+      },
+      "mean_width": {
+       "type": "number",
+       "minimum": 0
+      },
+      "by_tier": {
+       "type": "object",
+       "additionalProperties": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100
+       },
+       "minProperties": 1
+      },
+      "holidays_pct": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 100
+      }
+     },
+     "required": [
+      "target_pct",
+      "coverage_pct",
+      "uncalibrated_pct",
+      "mean_width",
+      "by_tier",
+      "holidays_pct"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "h1",
+    "h24"
+   ],
+   "additionalProperties": false
+  },
+  "unserved_pct": {
+   "type": "object",
+   "properties": {
+    "naive": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 100
+    },
+    "h1": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 100
+    },
+    "h24": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 100
+    }
+   },
+   "required": [
+    "naive",
+    "h1",
+    "h24"
+   ],
+   "additionalProperties": false
+  },
+  "search": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "params": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "number"
+      },
+      "minProperties": 1
+     },
+     "rounds": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "tuning_rmse": {
+      "type": "number",
+      "minimum": 0
+     }
+    },
+    "required": [
+     "params",
+     "rounds",
+     "tuning_rmse"
+    ],
+    "additionalProperties": false
+   },
+   "minItems": 1
+  }
+ },
+ "required": [
+  "zones",
+  "hours",
+  "arms",
+  "arms_vs_all_records",
+  "differences",
+  "horizons",
+  "segments",
+  "intervals",
+  "unserved_pct",
+  "search"
+ ],
+ "additionalProperties": false
+}

@@ -1,0 +1,351 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "eda",
+ "type": "object",
+ "properties": {
+  "hour_by_weekday": {
+   "type": "array",
+   "items": {
+    "type": "array",
+    "items": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "minItems": 24,
+    "maxItems": 24
+   },
+   "minItems": 7,
+   "maxItems": 7
+  },
+  "monthly": {
+   "type": "object",
+   "properties": {
+    "month": {
+     "type": "array",
+     "items": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "minItems": 12,
+     "maxItems": 12
+    },
+    "pickups_per_day": {
+     "type": "array",
+     "items": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "minItems": 12,
+     "maxItems": 12
+    },
+    "old_cleaning_per_day": {
+     "type": "array",
+     "items": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "minItems": 12,
+     "maxItems": 12
+    },
+    "raw_per_day": {
+     "type": "array",
+     "items": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "minItems": 12,
+     "maxItems": 12
+    }
+   },
+   "required": [
+    "month",
+    "pickups_per_day",
+    "old_cleaning_per_day",
+    "raw_per_day"
+   ],
+   "additionalProperties": false
+  },
+  "concentration": {
+   "type": "object",
+   "properties": {
+    "gini": {
+     "type": "number",
+     "minimum": 0
+    },
+    "top_10_share": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 100
+    },
+    "top_50_share": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 100
+    },
+    "rank_stability": {
+     "type": "number"
+    },
+    "zero_zone_hours_pct": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 100
+    },
+    "cumulative_share": {
+     "type": "array",
+     "items": {
+      "type": "number",
+      "minimum": 0
+     },
+     "minItems": 263,
+     "maxItems": 263
+    }
+   },
+   "required": [
+    "gini",
+    "top_10_share",
+    "top_50_share",
+    "rank_stability",
+    "zero_zone_hours_pct",
+    "cumulative_share"
+   ],
+   "additionalProperties": false
+  },
+  "boroughs": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "number",
+    "minimum": 0,
+    "maximum": 100
+   },
+   "minProperties": 1
+  },
+  "top_zones": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "zone": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "name": {
+      "type": "string"
+     },
+     "pickups": {
+      "type": "integer",
+      "minimum": 0
+     }
+    },
+    "required": [
+     "zone",
+     "name",
+     "pickups"
+    ],
+    "additionalProperties": false
+   },
+   "minItems": 10,
+   "maxItems": 10
+  },
+  "total_pickups": {
+   "type": "integer",
+   "minimum": 0
+  },
+  "total_records": {
+   "type": "integer",
+   "minimum": 0
+  },
+  "distributions": {
+   "type": "object",
+   "properties": {
+    "miles": {
+     "type": "object",
+     "properties": {
+      "percentiles": {
+       "type": "object",
+       "additionalProperties": {
+        "type": "number",
+        "minimum": 0
+       },
+       "minProperties": 1
+      },
+      "edges": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       },
+       "minItems": 40
+      },
+      "share": {
+       "type": "array",
+       "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100
+       },
+       "minItems": 40,
+       "maxItems": 40
+      }
+     },
+     "required": [
+      "percentiles",
+      "edges",
+      "share"
+     ],
+     "additionalProperties": false
+    },
+    "minutes": {
+     "type": "object",
+     "properties": {
+      "percentiles": {
+       "type": "object",
+       "additionalProperties": {
+        "type": "number",
+        "minimum": 0
+       },
+       "minProperties": 1
+      },
+      "edges": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       },
+       "minItems": 40
+      },
+      "share": {
+       "type": "array",
+       "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100
+       },
+       "minItems": 40,
+       "maxItems": 40
+      }
+     },
+     "required": [
+      "percentiles",
+      "edges",
+      "share"
+     ],
+     "additionalProperties": false
+    },
+    "mph": {
+     "type": "object",
+     "properties": {
+      "percentiles": {
+       "type": "object",
+       "additionalProperties": {
+        "type": "number",
+        "minimum": 0
+       },
+       "minProperties": 1
+      },
+      "edges": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       },
+       "minItems": 40
+      },
+      "share": {
+       "type": "array",
+       "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100
+       },
+       "minItems": 40,
+       "maxItems": 40
+      }
+     },
+     "required": [
+      "percentiles",
+      "edges",
+      "share"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "miles",
+    "minutes",
+    "mph"
+   ],
+   "additionalProperties": false
+  },
+  "tests": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "question": {
+      "type": "string"
+     },
+     "test": {
+      "type": "string"
+     },
+     "groups": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "medians": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "n": {
+      "type": "array",
+      "items": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "effect": {
+      "type": "number",
+      "minimum": -1,
+      "maximum": 1
+     },
+     "p": {
+      "type": "string"
+     },
+     "p_holm": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "question",
+     "test",
+     "groups",
+     "medians",
+     "n",
+     "effect",
+     "p",
+     "p_holm"
+    ],
+    "additionalProperties": false
+   },
+   "minItems": 1
+  }
+ },
+ "required": [
+  "hour_by_weekday",
+  "monthly",
+  "concentration",
+  "boroughs",
+  "top_zones",
+  "total_pickups",
+  "total_records",
+  "distributions",
+  "tests"
+ ],
+ "additionalProperties": false
+}

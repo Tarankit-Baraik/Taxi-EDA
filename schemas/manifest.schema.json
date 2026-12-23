@@ -1,0 +1,136 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "manifest",
+ "type": "object",
+ "properties": {
+  "generated_at": {
+   "type": "string"
+  },
+  "code_commit": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "seed": {
+   "type": "integer",
+   "minimum": 0
+  },
+  "device": {
+   "enum": [
+    "cpu",
+    "cuda"
+   ]
+  },
+  "python": {
+   "type": "string"
+  },
+  "packages": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "string"
+   },
+   "minProperties": 1
+  },
+  "splits": {
+   "type": "object",
+   "properties": {
+    "train": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "minItems": 2,
+     "maxItems": 2
+    },
+    "tune": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "minItems": 2,
+     "maxItems": 2
+    },
+    "calibrate": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "minItems": 2,
+     "maxItems": 2
+    },
+    "test": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "minItems": 2,
+     "maxItems": 2
+    }
+   },
+   "required": [
+    "train",
+    "tune",
+    "calibrate",
+    "test"
+   ],
+   "additionalProperties": false
+  },
+  "excluded_hours": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "minItems": 2,
+   "maxItems": 2
+  },
+  "params": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "number"
+   },
+   "minProperties": 1
+  },
+  "rounds": {
+   "type": "object",
+   "properties": {
+    "h1": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "h24": {
+     "type": "integer",
+     "minimum": 0
+    }
+   },
+   "required": [
+    "h1",
+    "h24"
+   ],
+   "additionalProperties": false
+  },
+  "inputs": {
+   "type": "object",
+   "minProperties": 12,
+   "maxProperties": 12,
+   "additionalProperties": {
+    "type": "string",
+    "pattern": "^[0-9a-f]{64}$"
+   }
+  }
+ },
+ "required": [
+  "generated_at",
+  "code_commit",
+  "seed",
+  "device",
+  "python",
+  "packages",
+  "splits",
+  "excluded_hours",
+  "params",
+  "rounds",
+  "inputs"
+ ],
+ "additionalProperties": false
+}

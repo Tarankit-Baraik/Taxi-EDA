@@ -1,0 +1,90 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "map",
+ "type": "object",
+ "properties": {
+  "date": {
+   "type": "string",
+   "pattern": "^2025-\\d{2}-\\d{2}$"
+  },
+  "source": {
+   "enum": [
+    "test",
+    "backtest",
+    null
+   ]
+  },
+  "actual": {
+   "type": "array",
+   "items": {
+    "type": "array",
+    "items": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "minItems": 263,
+    "maxItems": 263
+   },
+   "minItems": 24,
+   "maxItems": 24
+  },
+  "h1": {
+   "oneOf": [
+    {
+     "type": "null"
+    },
+    {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": [
+        "integer",
+        "null"
+       ],
+       "minimum": 0
+      },
+      "minItems": 263,
+      "maxItems": 263
+     },
+     "minItems": 24,
+     "maxItems": 24
+    }
+   ],
+   "description": "Forecast in tenths of a trip"
+  },
+  "h24": {
+   "oneOf": [
+    {
+     "type": "null"
+    },
+    {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": [
+        "integer",
+        "null"
+       ],
+       "minimum": 0
+      },
+      "minItems": 263,
+      "maxItems": 263
+     },
+     "minItems": 24,
+     "maxItems": 24
+    }
+   ],
+   "description": "Forecast in tenths of a trip"
+  }
+ },
+ "required": [
+  "date",
+  "source",
+  "actual",
+  "h1",
+  "h24"
+ ],
+ "additionalProperties": false
+}

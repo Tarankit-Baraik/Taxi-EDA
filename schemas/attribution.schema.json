@@ -1,0 +1,145 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "attribution",
+ "type": "object",
+ "properties": {
+  "global": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "feature": {
+      "type": "string"
+     },
+     "label": {
+      "type": "string"
+     },
+     "importance": {
+      "type": "number",
+      "minimum": 0
+     },
+     "direction": {
+      "type": [
+       "number",
+       "null"
+      ]
+     }
+    },
+    "required": [
+     "feature",
+     "label",
+     "importance",
+     "direction"
+    ],
+    "additionalProperties": false
+   },
+   "minItems": 10
+  },
+  "by_zone_features": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "minItems": 10,
+   "maxItems": 10
+  },
+  "by_zone": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "array",
+    "items": {
+     "type": "number",
+     "minimum": 0
+    },
+    "minItems": 10,
+    "maxItems": 10
+   },
+   "minProperties": 1
+  },
+  "local": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "label": {
+      "type": "string"
+     },
+     "zone": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "time": {
+      "type": "string"
+     },
+     "actual": {
+      "type": "number",
+      "minimum": 0
+     },
+     "predicted": {
+      "type": "number",
+      "minimum": 0
+     },
+     "base": {
+      "type": "number",
+      "minimum": 0
+     },
+     "contributions": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "label": {
+         "type": "string"
+        },
+        "value": {
+         "type": [
+          "number",
+          "null"
+         ]
+        },
+        "factor": {
+         "type": "number",
+         "minimum": 0
+        }
+       },
+       "required": [
+        "label",
+        "value",
+        "factor"
+       ],
+       "additionalProperties": false
+      },
+      "minItems": 1
+     }
+    },
+    "required": [
+     "label",
+     "zone",
+     "time",
+     "actual",
+     "predicted",
+     "base",
+     "contributions"
+    ],
+    "additionalProperties": false
+   },
+   "minItems": 1
+  },
+  "group_ablation": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "number",
+    "minimum": 0
+   },
+   "minProperties": 1
+  }
+ },
+ "required": [
+  "global",
+  "by_zone_features",
+  "by_zone",
+  "local",
+  "group_ablation"
+ ],
+ "additionalProperties": false
+}

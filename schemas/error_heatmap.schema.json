@@ -1,0 +1,112 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "error_heatmap",
+ "type": "object",
+ "properties": {
+  "weekdays": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "minItems": 7,
+   "maxItems": 7
+  },
+  "horizons": {
+   "type": "object",
+   "properties": {
+    "h1": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "object",
+      "properties": {
+       "bias_pct": {
+        "type": "array",
+        "items": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         },
+         "minItems": 24,
+         "maxItems": 24
+        },
+        "minItems": 7,
+        "maxItems": 7
+       },
+       "wape": {
+        "type": "array",
+        "items": {
+         "type": "array",
+         "items": {
+          "type": "number",
+          "minimum": 0
+         },
+         "minItems": 24,
+         "maxItems": 24
+        },
+        "minItems": 7,
+        "maxItems": 7
+       }
+      },
+      "required": [
+       "bias_pct",
+       "wape"
+      ],
+      "additionalProperties": false
+     },
+     "minProperties": 1
+    },
+    "h24": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "object",
+      "properties": {
+       "bias_pct": {
+        "type": "array",
+        "items": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         },
+         "minItems": 24,
+         "maxItems": 24
+        },
+        "minItems": 7,
+        "maxItems": 7
+       },
+       "wape": {
+        "type": "array",
+        "items": {
+         "type": "array",
+         "items": {
+          "type": "number",
+          "minimum": 0
+         },
+         "minItems": 24,
+         "maxItems": 24
+        },
+        "minItems": 7,
+        "maxItems": 7
+       }
+      },
+      "required": [
+       "bias_pct",
+       "wape"
+      ],
+      "additionalProperties": false
+     },
+     "minProperties": 1
+    }
+   },
+   "required": [
+    "h1",
+    "h24"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "required": [
+  "weekdays",
+  "horizons"
+ ],
+ "additionalProperties": false
+}
