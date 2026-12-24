@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NYC taxi demand 2025: forecasts and data quality</title>
+  <meta name="description" content="Hourly pickup forecasts for New York's taxi zones, built on 48.7 million yellow taxi records from 2025, with every error shown.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 4'><path fill='%23f7c325' d='M0 0h4v4H0z'/><path d='M0 0h2v2H0zM2 2h2v2H2z'/></svg>">
+  <script type="module" src="/src/main.ts"></script>
+</head>
+<body>
+  <a class="skip" href="#map-section">Skip to the map</a>
+  <header>
+    <h1>Where will New York need a taxi next?</h1>
+    <p id="summary">Loading results…</p>
+    <nav aria-label="Sections">
+      <a href="#map-section">Map</a>
+      <a href="#series-section">Zone over time</a>
+      <a href="#benchmark-section">Model comparison</a>
+      <a href="#heatmap-section">When it is wrong</a>
+      <a href="#anomaly-section">Bad records</a>
+      <a href="#drivers-section">What drives the forecast</a>
+      <a href="#methods-section">Methods and limits</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="map-section">
+      <h2>Demand and forecast error by zone</h2>
+      <p>Pick any hour of 2025. Select a zone on the map to follow it in the charts below.</p>
+      <form class="controls" id="map-controls">
+        <label>Date <input type="date" id="map-date" min="2025-01-01" max="2025-12-31" value="2025-11-19" required></label>
+        <label class="grow">Hour <output id="map-hour-label" for="map-hour"></output>
+          <input type="range" id="map-hour" min="0" max="23" value="18"></label>
+        <label>Show <select id="map-view">
+          <option value="actual">Actual pickups</option>
+          <option value="predicted">Predicted pickups</option>
+          <option value="error">Prediction error</option>
+        </select></label>
+        <label>Forecast made <select class="horizon"><option value="h1">1 hour ahead</option><option value="h24">24 hours ahead</option></select></label>
+      </form>
+      <p class="readout" id="map-readout" aria-live="polite"></p>
+      <p class="status" role="alert"></p>
+      <div id="map" class="chart tall"></div>
+      <details><summary>Show this hour as a table</summary><div id="map-table" class="table"></div></details>
+    </section>
+
+    <section id="series-section">
+      <h2>One zone, hour by hour</h2>
+      <p>The model learned from January to September and never saw November or December. Drag the bar under the chart to zoom.</p>
+      <form class="controls">
+        <label class="grow">Zone <select id="series-zone"></select></label>
+        <label>Period <select id="series-range">
+          <option value="2025-11-17,2025-11-23">Ordinary week, Nov 17–23</option>
+          <option value="2025-11-24,2025-11-30">Thanksgiving week</option>
+          <option value="2025-12-22,2025-12-28">Christmas week</option>
+          <option value="2025-11-01,2025-11-30">November</option>
+          <option value="2025-12-01,2025-12-31">December</option>
+          <option value="2025-11-01,2025-12-31">All test data</option>
+        </select></label>
+        <label>Forecast made <select class="horizon"><option value="h1">1 hour ahead</option><option value="h24">24 hours ahead</option></select></label>
+        <label class="check"><input type="checkbox" id="series-naive" checked> Last week's value</label>
+        <label class="check"><input type="checkbox" id="series-band" checked> 80% range</label>
+      </form>
+      <p class="readout" id="series-readout" aria-live="polite"></p>
+      <p class="status" role="alert"></p>
+      <div id="series" class="chart"></div>
+      <details><summary>Show this period as a table</summary><div id="series-table" class="table"></div></details>
+    </section>
+
+    <section id="benchmark-section">
+      <h2>Does the model help, and does cleaning help the model?</h2>
+      <p id="benchmark-text"></p>
+      <form class="controls">
+        <label>Measure <select id="benchmark-metric">
+          <option value="rmse">RMSE (trips, punishes big misses)</option>
+          <option value="mae">MAE (trips)</option>
+          <option value="wape">WAPE (% of all trips)</option>
+          <option value="smape">sMAPE (%)</option>
+        </select></label>
+        <label>Score against <select id="benchmark-target">
+          <option value="arms">Corrected pickups</option>
+          <option value="arms_vs_all_records">Every raw record</option>
+        </select></label>
+      </form>
+      <p class="status" role="alert"></p>
+      <div id="benchmark" class="chart short"></div>
+      <div id="benchmark-table" class="table"></div>
+      <h3>Where the forecast is strong and weak</h3>
+      <p id="segments-text"></p>
+      <div id="segments-table" class="table"></div>
+      <h3>Does accuracy hold month after month?</h3>
+      <p id="backtest-text"></p>
+      <form class="controls"><label>Forecast made <select class="horizon"><option value="h1">1 hour ahead</option><option value="h24">24 hours ahead</option></select></label></form>
+      <div id="backtest" class="chart short"></div>
+      <details><summary>Show as a table</summary><div id="backtest-table" class="table"></div></details>
+    </section>
+
+    <section id="heatmap-section">
+      <h2>When the forecast is wrong</h2>
+      <p>Each cell combines every matching hour in the November–December test.</p>
+      <form class="controls">
+        <label>Area <select id="heatmap-area"></select></label>
+        <label>Show <select id="heatmap-measure"><option value="bias_pct">Over- and under-prediction</option><option value="wape">Size of error</option></select></label>
+        <label>Forecast made <select class="horizon"><option value="h1">1 hour ahead</option><option value="h24">24 hours ahead</option></select></label>
+      </form>
+      <p class="readout" id="heatmap-readout" aria-live="polite"></p>
+      <p class="status" role="alert"></p>
+      <div id="heatmap" class="chart"></div>
+      <details><summary>Show as a table</summary><div id="heatmap-table" class="table"></div></details>
+    </section>
+
+    <section id="anomaly-section">
+      <h2>Finding records that cannot be right</h2>
+      <p id="anomaly-text"></p>
+      <form class="controls">
+        <label>Compare <select id="scatter-axes"><option value="duration">Distance and duration</option><option value="fare">Distance and fare</option></select></label>
+        <label>Reason <select id="scatter-reason"></select></label>
+        <label class="check"><input type="checkbox" id="scatter-valid" checked> Valid trips</label>
+        <label class="check"><input type="checkbox" id="scatter-flagged" checked> Flagged records</label>
+      </form>
+      <p class="readout" id="scatter-readout"></p>
+      <p class="status" role="alert"></p>
+      <div id="scatter" class="chart"></div>
+      <h3>Share of records flagged</h3>
+      <form class="controls"><label>Group by <select id="rate-by"><option value="month">Month</option><option value="hour">Hour of day</option></select></label></form>
+      <div id="rate" class="chart short"></div>
+      <details><summary>Show reasons as a table</summary><div id="reason-table" class="table"></div></details>
+      <h3>Is the detector better than the old rule?</h3>
+      <p id="detector-text"></p>
+      <div id="detector-table" class="table"></div>
+      <div id="zone-rate-table" class="table"></div>
+      <h3>Where cleaning pays off</h3>
+      <p id="fare-text"></p>
+      <div id="fare-table" class="table"></div>
+    </section>
+
+    <section id="drivers-section">
+      <h2>What drives the forecast</h2>
+      <p id="drivers-text"></p>
+      <form class="controls">
+        <label>Explain <select id="drivers-scope"></select></label>
+      </form>
+      <p class="readout" id="drivers-readout" aria-live="polite"></p>
+      <p class="status" role="alert"></p>
+      <div id="drivers" class="chart"></div>
+      <details><summary>Show as a table</summary><div id="drivers-table" class="table"></div></details>
+      <div class="pair">
+        <div>
+          <h3>The city's weekly rhythm</h3>
+          <p id="rhythm-text"></p>
+          <div id="rhythm" class="chart short"></div>
+          <details><summary>Show as a table</summary><div id="rhythm-table" class="table"></div></details>
+        </div>
+        <div>
+          <h3>The old cleaning invented a trend</h3>
+          <p id="monthly-text"></p>
+          <div id="monthly" class="chart short"></div>
+          <details><summary>Show as a table</summary><div id="monthly-table" class="table"></div></details>
+        </div>
+      </div>
+      <h3>Trip distributions</h3>
+      <form class="controls"><label>Measure <select id="distribution-measure"><option value="miles">Distance (miles)</option><option value="minutes">Duration (minutes)</option><option value="mph">Average speed (mph)</option></select></label></form>
+      <p class="readout" id="distribution-readout" aria-live="polite"></p>
+      <div id="distribution" class="chart short"></div>
+      <details><summary>Show as a table</summary><div id="distribution-table" class="table"></div></details>
+      <h3>Which demand patterns are real?</h3>
+      <p>Tests compare whole days, because with 48 million trips even a trivial gap looks significant. Effect runs from −1 to 1, and 0 means no difference.</p>
+      <div id="tests-table" class="table"></div>
+    </section>
+
+    <section id="methods-section">
+      <h2>Methods and limits</h2>
+      <div id="methods"></div>
+      <p class="status" role="alert"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Data: NYC Taxi and Limousine Commission trip records, 2025. <a href="https://github.com/Tarankit-Baraik/Taxi-EDA">Code and full documentation on GitHub</a>.</p>
+    <p id="build"></p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,21 @@
+# environments
+venv/
+.venv/
+notebooks/venv/
+node_modules/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# local data: the pipeline downloads raw files and rebuilds the rest
+/data/
+New/
+py_env_setup.txt
+
+# local editor and tool settings
+.claude/
+
+# web build and deployment state
+web/dist/
+.vercel/

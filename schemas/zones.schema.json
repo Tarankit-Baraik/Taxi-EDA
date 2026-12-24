@@ -1,0 +1,38 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "zones",
+ "type": "array",
+ "items": {
+  "type": "object",
+  "properties": {
+   "id": {
+    "type": "integer",
+    "minimum": 1,
+    "maximum": 263
+   },
+   "name": {
+    "type": "string"
+   },
+   "borough": {
+    "type": "string"
+   },
+   "mean": {
+    "type": "number",
+    "minimum": 0
+   },
+   "modelled": {
+    "type": "boolean"
+   }
+  },
+  "required": [
+   "id",
+   "name",
+   "borough",
+   "mean",
+   "modelled"
+  ],
+  "additionalProperties": false
+ },
+ "minItems": 263,
+ "maxItems": 263
+}

@@ -1,0 +1,268 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "backtest",
+ "type": "object",
+ "properties": {
+  "h1": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "month": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 12
+     },
+     "naive": {
+      "type": "object",
+      "properties": {
+       "rmse": {
+        "type": "number",
+        "minimum": 0
+       },
+       "mae": {
+        "type": "number",
+        "minimum": 0
+       },
+       "smape": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 200
+       },
+       "wape": {
+        "type": "number",
+        "minimum": 0
+       },
+       "bias_pct": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "rmse",
+       "mae",
+       "smape",
+       "wape",
+       "bias_pct"
+      ],
+      "additionalProperties": false
+     },
+     "retrained": {
+      "type": "object",
+      "properties": {
+       "rmse": {
+        "type": "number",
+        "minimum": 0
+       },
+       "mae": {
+        "type": "number",
+        "minimum": 0
+       },
+       "smape": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 200
+       },
+       "wape": {
+        "type": "number",
+        "minimum": 0
+       },
+       "bias_pct": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "rmse",
+       "mae",
+       "smape",
+       "wape",
+       "bias_pct"
+      ],
+      "additionalProperties": false
+     },
+     "frozen": {
+      "oneOf": [
+       {
+        "type": "object",
+        "properties": {
+         "rmse": {
+          "type": "number",
+          "minimum": 0
+         },
+         "mae": {
+          "type": "number",
+          "minimum": 0
+         },
+         "smape": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 200
+         },
+         "wape": {
+          "type": "number",
+          "minimum": 0
+         },
+         "bias_pct": {
+          "type": "number"
+         }
+        },
+        "required": [
+         "rmse",
+         "mae",
+         "smape",
+         "wape",
+         "bias_pct"
+        ],
+        "additionalProperties": false
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "required": [
+     "month",
+     "naive",
+     "retrained",
+     "frozen"
+    ],
+    "additionalProperties": false
+   },
+   "minItems": 9,
+   "maxItems": 9
+  },
+  "h24": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "month": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 12
+     },
+     "naive": {
+      "type": "object",
+      "properties": {
+       "rmse": {
+        "type": "number",
+        "minimum": 0
+       },
+       "mae": {
+        "type": "number",
+        "minimum": 0
+       },
+       "smape": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 200
+       },
+       "wape": {
+        "type": "number",
+        "minimum": 0
+       },
+       "bias_pct": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "rmse",
+       "mae",
+       "smape",
+       "wape",
+       "bias_pct"
+      ],
+      "additionalProperties": false
+     },
+     "retrained": {
+      "type": "object",
+      "properties": {
+       "rmse": {
+        "type": "number",
+        "minimum": 0
+       },
+       "mae": {
+        "type": "number",
+        "minimum": 0
+       },
+       "smape": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 200
+       },
+       "wape": {
+        "type": "number",
+        "minimum": 0
+       },
+       "bias_pct": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "rmse",
+       "mae",
+       "smape",
+       "wape",
+       "bias_pct"
+      ],
+      "additionalProperties": false
+     },
+     "frozen": {
+      "oneOf": [
+       {
+        "type": "object",
+        "properties": {
+         "rmse": {
+          "type": "number",
+          "minimum": 0
+         },
+         "mae": {
+          "type": "number",
+          "minimum": 0
+         },
+         "smape": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 200
+         },
+         "wape": {
+          "type": "number",
+          "minimum": 0
+         },
+         "bias_pct": {
+          "type": "number"
+         }
+        },
+        "required": [
+         "rmse",
+         "mae",
+         "smape",
+         "wape",
+         "bias_pct"
+        ],
+        "additionalProperties": false
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "required": [
+     "month",
+     "naive",
+     "retrained",
+     "frozen"
+    ],
+    "additionalProperties": false
+   },
+   "minItems": 9,
+   "maxItems": 9
+  }
+ },
+ "required": [
+  "h1",
+  "h24"
+ ],
+ "additionalProperties": false
+}

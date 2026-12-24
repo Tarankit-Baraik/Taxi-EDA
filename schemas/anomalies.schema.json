@@ -1,0 +1,394 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "anomalies",
+ "type": "object",
+ "properties": {
+  "reasons": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "minItems": 13,
+   "maxItems": 13
+  },
+  "class_of_reason": {
+   "type": "array",
+   "items": {
+    "enum": [
+     0,
+     1,
+     2
+    ]
+   },
+   "minItems": 13,
+   "maxItems": 13
+  },
+  "total_records": {
+   "type": "integer",
+   "minimum": 0
+  },
+  "by_reason": {
+   "type": "array",
+   "items": {
+    "type": "integer",
+    "minimum": 0
+   },
+   "minItems": 13,
+   "maxItems": 13
+  },
+  "by_month": {
+   "type": "array",
+   "items": {
+    "type": "array",
+    "items": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "minItems": 13,
+    "maxItems": 13
+   },
+   "minItems": 12,
+   "maxItems": 12
+  },
+  "by_hour": {
+   "type": "array",
+   "items": {
+    "type": "array",
+    "items": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "minItems": 13,
+    "maxItems": 13
+   },
+   "minItems": 24,
+   "maxItems": 24
+  },
+  "scatter": {
+   "type": "object",
+   "properties": {
+    "miles": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     },
+     "minItems": 1
+    },
+    "minutes": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     },
+     "minItems": 1
+    },
+    "fare": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     },
+     "minItems": 1
+    },
+    "reason": {
+     "type": "array",
+     "items": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "minItems": 1
+    },
+    "month": {
+     "type": "array",
+     "items": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "minItems": 1
+    },
+    "zone": {
+     "type": "array",
+     "items": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "minItems": 1
+    },
+    "not_shown": {
+     "type": "integer",
+     "minimum": 0
+    }
+   },
+   "required": [
+    "miles",
+    "minutes",
+    "fare",
+    "reason",
+    "month",
+    "zone",
+    "not_shown"
+   ],
+   "additionalProperties": false
+  },
+  "detector_benchmark": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "method": {
+      "type": "string"
+     },
+     "flagged_pct": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "precision": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "recall": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "recall_by_kind": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "minProperties": 1
+     }
+    },
+    "required": [
+     "method",
+     "flagged_pct",
+     "precision",
+     "recall",
+     "recall_by_kind"
+    ],
+    "additionalProperties": false
+   },
+   "minItems": 2
+  },
+  "zone_flag_rates": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "zone": {
+      "type": "string"
+     },
+     "old_rule_pct": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "new_detector_pct": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     }
+    },
+    "required": [
+     "zone",
+     "old_rule_pct",
+     "new_detector_pct"
+    ],
+    "additionalProperties": false
+   },
+   "minItems": 2
+  },
+  "meter_formula": {
+   "type": "object",
+   "properties": {
+    "base": {
+     "type": "number"
+    },
+    "per_mile": {
+     "type": "number"
+    },
+    "per_minute": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "base",
+    "per_mile",
+    "per_minute"
+   ],
+   "additionalProperties": false
+  },
+  "fare_check": {
+   "type": "object",
+   "properties": {
+    "holdout_trips": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "models": {
+     "type": "object",
+     "properties": {
+      "raw": {
+       "type": "object",
+       "properties": {
+        "coefficients": {
+         "type": "object",
+         "additionalProperties": {
+          "type": "number"
+         },
+         "minProperties": 1
+        },
+        "mae": {
+         "type": "number",
+         "minimum": 0
+        },
+        "median_error": {
+         "type": "number",
+         "minimum": 0
+        },
+        "within_5_dollars_pct": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 100
+        }
+       },
+       "required": [
+        "coefficients",
+        "mae",
+        "median_error",
+        "within_5_dollars_pct"
+       ],
+       "additionalProperties": false
+      },
+      "old_rules": {
+       "type": "object",
+       "properties": {
+        "coefficients": {
+         "type": "object",
+         "additionalProperties": {
+          "type": "number"
+         },
+         "minProperties": 1
+        },
+        "mae": {
+         "type": "number",
+         "minimum": 0
+        },
+        "median_error": {
+         "type": "number",
+         "minimum": 0
+        },
+        "within_5_dollars_pct": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 100
+        }
+       },
+       "required": [
+        "coefficients",
+        "mae",
+        "median_error",
+        "within_5_dollars_pct"
+       ],
+       "additionalProperties": false
+      },
+      "filtered": {
+       "type": "object",
+       "properties": {
+        "coefficients": {
+         "type": "object",
+         "additionalProperties": {
+          "type": "number"
+         },
+         "minProperties": 1
+        },
+        "mae": {
+         "type": "number",
+         "minimum": 0
+        },
+        "median_error": {
+         "type": "number",
+         "minimum": 0
+        },
+        "within_5_dollars_pct": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 100
+        }
+       },
+       "required": [
+        "coefficients",
+        "mae",
+        "median_error",
+        "within_5_dollars_pct"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "required": [
+      "raw",
+      "old_rules",
+      "filtered"
+     ],
+     "additionalProperties": false
+    },
+    "fare_distance_r2": {
+     "type": "object",
+     "properties": {
+      "raw": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "old_rules": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "filtered": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      }
+     },
+     "required": [
+      "raw",
+      "old_rules",
+      "filtered"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "holdout_trips",
+    "models",
+    "fare_distance_r2"
+   ],
+   "additionalProperties": false
+  },
+  "zones": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "string"
+   },
+   "minProperties": 1
+  }
+ },
+ "required": [
+  "reasons",
+  "class_of_reason",
+  "total_records",
+  "by_reason",
+  "by_month",
+  "by_hour",
+  "scatter",
+  "detector_benchmark",
+  "zone_flag_rates",
+  "meter_formula",
+  "fare_check",
+  "zones"
+ ],
+ "additionalProperties": false
+}
