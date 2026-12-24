@@ -3,6 +3,8 @@
 Forecasts hourly yellow taxi pickups in 259 New York zones from 48.7 million raw trip records, and
 measures how much data cleaning really helps.
 
+**[Open the live dashboard](https://nyc-taxi-demand.vercel.app)**
+
 ![Dashboard: pickups by zone on November 19 at 6 pm](docs/dashboard.jpg)
 
 ## Results
