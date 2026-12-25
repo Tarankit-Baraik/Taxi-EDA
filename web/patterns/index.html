@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head><!--head-->
+  <title>Patterns: when and where New York takes a taxi</title>
+  <meta name="description" content="The weekly clock of New York's yellow cabs: hours, months, neighbourhood rhythms, routes and trip lengths in 2025.">
+  <script type="module" src="/src/patterns.ts"></script>
+</head>
+<body>
+  <!--header-->
+  <main id="main">
+    <section class="chapter">
+      <div><h1>The city keeps a weekly clock</h1>
+        <p>Offices by day, bars by night. The routine is so steady that only a holiday can break it.</p></div>
+      <!--skyline 2300-->
+    </section>
+
+    <section class="study" id="week">
+      <div class="lead"><h2>Thursday at six, the whole city raises a hand</h2><p id="week-text"></p></div>
+      <div class="plate"><div id="week-chart" class="chart"></div></div>
+      <details><summary>Show as a table</summary><div id="week-table" class="table"></div></details>
+    </section>
+
+    <section class="study" id="calendar">
+      <div class="lead"><h2>Twelve months, one heartbeat</h2><p>Seasons make the city busier or calmer, yet every day beats the same way. That steadiness is what makes a forecast possible.</p></div>
+      <div class="pair">
+        <div class="plate"><h3>The day, month by month</h3><p class="note">Average pickups per hour, all on one scale.</p>
+          <div id="ridges" class="chart tall"></div></div>
+        <div class="plate"><h3>Every day of the year, by weekday</h3><p class="note">Each dot is a day. The bar holds the middle half, the tick is the median.</p>
+          <div id="clouds" class="chart tall"></div></div>
+      </div>
+      <p class="readout" id="calendar-text"></p>
+    </section>
+
+    <section class="study" id="holidays">
+      <div class="lead"><h2>Eleven days that break the habit</h2><p id="holidays-text"></p></div>
+      <div class="plate bars wide" id="holidays-bars" style="--room:466px;--room-phone:692px"></div>
+    </section>
+
+    <section class="study" id="rhythm">
+      <div class="lead"><h2>Four characters of neighbourhood</h2><p id="rhythm-text"></p></div>
+      <form class="controls"><fieldset class="seg wrap" id="group"><legend class="sr">Kind of neighbourhood</legend></fieldset></form>
+      <div class="pair">
+        <div class="plate"><h3>Zones by daily rhythm</h3><p class="note" id="rhythm-note"></p>
+          <div id="rhythm-map" class="chart"></div></div>
+        <div class="plate"><h3 id="profile-title"></h3><p class="note" id="profile-text"></p>
+          <div id="profile" class="chart"></div></div>
+      </div>
+    </section>
+
+    <section class="study" id="share">
+      <div class="lead"><h2>Ten zones carry a third of the city</h2><p id="share-text"></p></div>
+      <div class="side-by-side">
+        <div class="plate"><h3>Share of pickups held by the busiest zones</h3><div id="lorenz" class="chart"></div></div>
+        <div class="plate bars" id="top-zones" style="--room:0px;--room-phone:616px"></div>
+      </div>
+      <div class="plate bars under" id="boroughs" style="--room:288px;--room-phone:397px"></div>
+    </section>
+
+    <section class="study" id="routes">
+      <div class="lead"><h2>Where the cabs go</h2><p id="routes-text"></p></div>
+      <form class="controls">
+        <fieldset class="field"><legend>Time of day</legend><div class="seg wrap" id="period" style="--room:44px;--room-phone:86px"></div></fieldset>
+        <label class="grow">Trips from <select id="origin"></select></label>
+      </form>
+      <div class="side-by-side">
+        <div class="plate map-plate"><div id="routes-map" class="stage"></div>
+          <!--tools routes-tools--></div>
+        <div class="plate"><h3 id="routes-title"></h3><div id="routes-table" style="--room:508px;--room-phone:625px" class="table"></div></div>
+      </div>
+    </section>
+
+    <section class="study" id="balance">
+      <div class="lead"><h2>Some streets give cabs away, others collect them</h2><p id="balance-text"></p></div>
+      <form class="controls"><fieldset class="field"><legend>Time of day</legend><div class="seg wrap" id="when" style="--room:44px;--room-phone:86px"></div></fieldset></form>
+      <div class="plate bars twin" id="balance-bars" style="--room:370px;--room-phone:1008px"></div>
+      <p class="readout">Cabs a day, the difference between trips that start and trips that end in a zone.</p>
+    </section>
+
+    <section class="study" id="trips">
+      <div class="lead"><h2>Most rides are short</h2><p id="trips-text"></p></div>
+      <form class="controls"><fieldset class="seg"><legend class="sr">Measure</legend>
+        <label><input type="radio" name="measure" value="miles" checked><span>Distance</span></label>
+        <label><input type="radio" name="measure" value="minutes"><span>Duration</span></label>
+        <label><input type="radio" name="measure" value="mph"><span>Speed</span></label>
+      </fieldset></form>
+      <div class="plate"><div id="trips-chart" class="chart short"></div></div>
+      <details><summary>Show percentiles as a table</summary><div id="trips-table" class="table"></div></details>
+    </section>
+
+    <section class="study" id="speed">
+      <div class="lead"><h2>By mid-afternoon the city crawls</h2><p id="speed-text"></p></div>
+      <div class="pair">
+        <div class="plate"><h3>Average speed of a cab with a rider</h3><p class="note">All zones, all months.</p><div id="speed-chart" class="chart short"></div></div>
+        <div class="plate"><h3>From JFK to Midtown on a weekday</h3><p class="note" id="jfk-note"></p><div id="jfk-chart" class="chart short"></div></div>
+      </div>
+      <div class="plate under"><h3>What the meter collects in an hour with a rider</h3><p class="note" id="speed-more"></p><div id="pay-chart" class="chart short"></div></div>
+    </section>
+
+    <section class="study" id="tests">
+      <div class="lead"><h2>Real pattern or pure chance?</h2><p>With 48 million trips, even a trivial gap looks significant. So these tests compare whole days. An effect of 0 means no difference, and 1 or −1 means the two groups never overlap.</p></div>
+      <div id="tests-table" style="--room:243px;--room-phone:440px" class="table"></div>
+    </section>
+
+    <p class="next"><span>Next stop</span> <a href="/records/">Can the receipts be trusted?</a></p>
+  </main>
+  <!--footer-->
+</body>
+</html>

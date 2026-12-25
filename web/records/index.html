@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head><!--head-->
+  <title>Records: the taxi trips that cannot be right</title>
+  <meta name="description" content="One in nine New York taxi records of 2025 fails a check. See which ones, when, and why most of them still count.">
+  <script type="module" src="/src/records.ts"></script>
+</head>
+<body>
+  <!--header-->
+  <main id="main">
+    <section class="chapter" style="--orb-right: 14%; --orb-bottom: 62%">
+      <div><h1>One record in nine tells a broken story</h1>
+        <p>Lost distances, negative fares, cabs that never moved. Most of them still carried a real rider, so no record is thrown out unheard.</p></div>
+      <!--skyline 6450-->
+    </section>
+    <dl class="kpis" id="kpis"></dl>
+
+    <section class="study" id="source">
+      <div class="lead"><h2>Straight from the meter</h2><p>Every yellow cab writes a receipt for every ride. Together they are the diary of a city in motion, with a few pages torn.</p></div>
+      <dl class="facts">
+        <div><dt>The source</dt><dd>Every yellow cab trip of 2025, published by New York’s Taxi and Limousine Commission as one file a month.</dd></div>
+        <div><dt>The shape</dt><dd>Each record has two times, two zones, a distance and a fare. Counted up, they fill a grid of 263 zones by 8,760 hours.</dd></div>
+        <div><dt>The imbalance</dt><dd>Ten zones hold a third of all pickups, while 39% of the grid is empty.</dd></div>
+        <div><dt>The gaps</dt><dd>The passenger count is missing for a quarter of trips, the distance for 2% and the drop-off time for 1%.</dd></div>
+      </dl>
+    </section>
+
+    <section class="study beat" id="receipt">
+      <div class="lead"><h2>The average ride, on paper</h2><p id="receipt-text"></p><p id="receipt-more"></p></div>
+      <div class="desk"><dl class="paper" id="paper"></dl></div>
+    </section>
+
+    <section class="study" id="phone">
+      <div class="lead"><h2>One ride in four starts on a phone</h2><p id="phone-text"></p></div>
+      <div class="pair">
+        <div class="plate"><h3>Over the year</h3><div id="phone-months" class="chart short"></div></div>
+        <div class="plate"><h3>Over the day</h3><div id="phone-hours" class="chart short"></div></div>
+      </div>
+      <p class="readout">These rides arrive with fewer details. Every missing passenger count of the year belongs to one of them, and 18% carry a negative fare.</p>
+    </section>
+
+    <section class="study" id="reasons">
+      <div class="lead"><h2>What goes wrong</h2><p>Nobody keeps a list of confirmed errors, so a flag means suspected, not proven. Dark bars never were trips, and only those leave the count.</p></div>
+      <div class="plate bars wide" id="reasons-bars" style="--room:515px;--room-phone:725px"></div>
+      <details><summary>Show as a table</summary><div id="reasons-table" class="table"></div></details>
+    </section>
+
+    <section class="study" id="look">
+      <div class="lead"><h2>Impossible trips stand apart</h2><p>Distance and time should climb together. Along the edges they do not. Refund copies hide well, because they repeat a real trip.</p></div>
+      <form class="controls">
+        <fieldset class="field"><legend>Compare distance with</legend><div class="seg">
+          <label><input type="radio" name="against" value="minutes" checked><span>Duration</span></label>
+          <label><input type="radio" name="against" value="fare"><span>Fare</span></label></div></fieldset>
+        <label class="grow">Failed check <select id="reason"></select></label>
+        <label class="check"><input type="checkbox" id="show-valid" checked> Show valid trips</label>
+      </form>
+      <div class="plate"><div id="look-chart" class="chart tall"></div></div>
+      <p class="readout" id="look-text" aria-live="polite"></p>
+    </section>
+
+    <section class="study" id="when">
+      <div class="lead"><h2>Faults follow the clock</h2><p>They pile up in the evening rush. Over the year they rose in May, peaked in November and faded in December.</p></div>
+      <form class="controls"><fieldset class="seg" id="by"><legend class="sr">Group</legend></fieldset></form>
+      <div class="plate"><div id="when-chart" class="chart"></div></div>
+      <p class="readout" id="when-text" aria-live="polite"></p>
+      <details><summary>Show as a table</summary><div id="when-table" class="table"></div></details>
+    </section>
+
+    <section class="study" id="rebound">
+      <div class="lead"><h2>The December boom that never was</h2><p id="rebound-text"></p></div>
+      <div class="plate"><div id="rebound-chart" class="chart"></div></div>
+      <details><summary>Show as a table</summary><div id="rebound-table" class="table"></div></details>
+    </section>
+
+    <section class="study" id="planted">
+      <div class="lead"><h2>Can it catch a planted lie?</h2><p id="planted-text"></p></div>
+      <div class="pair">
+        <div class="plate"><h3>Errors found, by kind</h3><div id="planted-table" style="--room:404px;--room-phone:511px" class="table heat"></div></div>
+        <div class="plate"><h3>Trips flagged, by pickup zone</h3><p class="note" id="planted-note"></p><div id="flags-table" style="--room:287px;--room-phone:287px" class="table heat"></div></div>
+      </div>
+    </section>
+
+    <section class="study" id="fares">
+      <div class="lead"><h2>For prices, clean records win</h2><p id="fares-text"></p></div>
+      <div class="plate bars twin" id="fares-bars" style="--room:192px;--room-phone:461px"></div>
+      <p class="readout" id="fares-note"></p>
+      <details><summary>Show the fare models as a table</summary><div id="fares-table" class="table"></div></details>
+    </section>
+
+    <p class="next"><span>Next stop</span> <a href="/model/">What does the forecast listen to?</a></p>
+  </main>
+  <!--footer-->
+</body>
+</html>

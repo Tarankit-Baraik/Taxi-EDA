@@ -180,6 +180,8 @@ def anomalies_artifact(sc: dict) -> dict:
     plotted = points[(points.miles.between(0, 60)) & (points.minutes.between(0, 200)) & (points.fare.between(-60, 250))]
     rate = lambda n, zones: number(100 * n[zones].sum() / trips[zones].sum(), 1)
     everything = np.arange(266)
+    files = [str(ingest.month_path(m)) for m in MONTHS]
+    miles, fare = ingest.connect().execute("SELECT max(trip_distance), max(fare_amount) FROM read_parquet(?)", [files]).fetchone()
     return {
         "reasons": REASONS,
         "class_of_reason": CLASS_OF_REASON.tolist(),
@@ -192,6 +194,7 @@ def anomalies_artifact(sc: dict) -> dict:
             "reason": plotted.reason.tolist(), "month": plotted.month.tolist(), "zone": plotted.pu.tolist(),
             "not_shown": len(points) - len(plotted),
         },
+        "largest": {"miles": number(miles, 0), "fare": number(fare, 0)},
         "detector_benchmark": clean(sc["benchmark"]),
         "zone_flag_rates": [
             {"zone": name, "old_rule_pct": rate(iqr, ids), "new_detector_pct": rate(new, ids)}
@@ -361,7 +364,7 @@ def manifest_artifact(fc: dict) -> dict:
     }
 
 
-def run(sc: dict, fc: dict) -> float:
+def run(sc: dict, fc: dict, ex: dict) -> float:
     """Write every artifact and return the total size in MB."""
     if WEB_DATA.exists():
         shutil.rmtree(WEB_DATA)
@@ -381,5 +384,23 @@ def run(sc: dict, fc: dict) -> float:
         "distributions": stats.histogram_summary(sc["months"]),
         "tests": [t | {"p_holm": p_label(t["p_holm"]), "p": p_label(t["p"])} for t in stats.hypothesis_tests(y)],
     }))
+    write("year.json", clean(ex["year"], 0))
+    write("economy.json", clean(ex["economy"], 2))
+    write("rhythms.json", clean(ex["rhythms"], 3))
+    write("flows.json", clean(ex["flows"], 1))
+    write("diagnostics.json", clean(ex["diagnostics"], 1))
+    behaviour = ex["behaviour"]
+    write("behaviour.json", {
+        "learning": clean(behaviour["learning"], 2),
+        "pdp": [
+            {"feature": f, "label": FEATURE_LABELS[f], "x": clean(d["x"], 2), "lines": clean(d["lines"], 0)}
+            for f, d in behaviour["pdp"].items()
+        ],
+        "whatif": clean(behaviour["whatif"], 2),
+        "beeswarm": [
+            {"label": FEATURE_LABELS[b["feature"]], "effect": clean(b["effect"], 3), "value_rank": clean(b["value_rank"], 2)}
+            for b in behaviour["beeswarm"]
+        ],
+    })
     write("manifest.json", manifest_artifact(fc))
     return sum(p.stat().st_size for p in WEB_DATA.rglob("*") if p.is_file()) / 1e6

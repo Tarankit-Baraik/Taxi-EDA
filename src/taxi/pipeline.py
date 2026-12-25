@@ -1,4 +1,4 @@
-"""Run everything: `python -m taxi.pipeline`. Resume with `--from anomaly|forecast|export`."""
+"""Run everything: `python -m taxi.pipeline`. Resume with `--from anomaly|forecast|explore|export`."""
 
 import argparse
 import shutil
@@ -7,7 +7,7 @@ from concurrent.futures import ProcessPoolExecutor
 
 import joblib
 
-from taxi import anomaly, contract, export, forecast, grid, ingest, score
+from taxi import anomaly, contract, explore, export, forecast, grid, ingest, score
 from taxi.config import INTERIM, MONTHS, PROCESSED
 
 WORKERS = 3  # each scoring worker needs about 1.5 GB
@@ -51,14 +51,19 @@ def stage_forecast() -> None:
     joblib.dump(forecast.run(counts), INTERIM / "forecast.joblib", compress=3)
 
 
+def stage_explore() -> None:
+    counts = joblib.load(INTERIM / "scored.joblib")["counts"]
+    joblib.dump(explore.run(counts, joblib.load(INTERIM / "forecast.joblib")), INTERIM / "explore.joblib", compress=3)
+
+
 def stage_export() -> None:
-    size = export.run(joblib.load(INTERIM / "scored.joblib"), joblib.load(INTERIM / "forecast.joblib"))
+    size = export.run(*(joblib.load(INTERIM / f"{name}.joblib") for name in ("scored", "forecast", "explore")))
     if size > export.MAX_TOTAL_MB:
         raise RuntimeError(f"artifacts are {size:.1f} MB, over the {export.MAX_TOTAL_MB} MB budget")
     print(f"  {size:.1f} MB of validated JSON in web/public/data")
 
 
-STAGES = {"data": stage_data, "anomaly": stage_anomaly, "forecast": stage_forecast, "export": stage_export}
+STAGES = {"data": stage_data, "anomaly": stage_anomaly, "forecast": stage_forecast, "explore": stage_explore, "export": stage_export}
 
 
 def main() -> None:

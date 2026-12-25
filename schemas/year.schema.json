@@ -1,0 +1,111 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "year",
+ "type": "object",
+ "properties": {
+  "start": {
+   "const": "2025-01-01"
+  },
+  "pickups": {
+   "type": "array",
+   "items": {
+    "type": "number",
+    "minimum": 0
+   },
+   "minItems": 365,
+   "maxItems": 365
+  },
+  "hour_by_month": {
+   "type": "array",
+   "items": {
+    "type": "array",
+    "items": {
+     "type": "number",
+     "minimum": 0
+    },
+    "minItems": 24,
+    "maxItems": 24
+   },
+   "minItems": 12,
+   "maxItems": 12
+  },
+  "holidays": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "string",
+    "minLength": 1
+   }
+  },
+  "moments": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "title": {
+      "type": "string",
+      "minLength": 1
+     },
+     "context": {
+      "type": "string",
+      "minLength": 1
+     },
+     "zone": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 263
+     },
+     "time": {
+      "type": "string",
+      "pattern": "^2025-\\d\\d-\\d\\dT\\d\\d$"
+     },
+     "pickups": {
+      "type": "number",
+      "minimum": 0
+     },
+     "usual": {
+      "type": "number",
+      "minimum": 0
+     },
+     "city": {
+      "type": "number",
+      "minimum": 0
+     },
+     "city_usual": {
+      "type": "number",
+      "minimum": 0
+     }
+    },
+    "required": [
+     "title",
+     "context",
+     "zone",
+     "time",
+     "pickups",
+     "usual",
+     "city",
+     "city_usual"
+    ],
+    "additionalProperties": false
+   },
+   "minItems": 1
+  },
+  "holiday_change": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "number",
+    "minimum": -100
+   },
+   "minProperties": 11,
+   "maxProperties": 11
+  }
+ },
+ "required": [
+  "start",
+  "pickups",
+  "hour_by_month",
+  "holidays",
+  "moments",
+  "holiday_change"
+ ],
+ "additionalProperties": false
+}

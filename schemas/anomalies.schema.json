@@ -128,6 +128,24 @@
    ],
    "additionalProperties": false
   },
+  "largest": {
+   "type": "object",
+   "properties": {
+    "miles": {
+     "type": "number",
+     "minimum": 0
+    },
+    "fare": {
+     "type": "number",
+     "minimum": 0
+    }
+   },
+   "required": [
+    "miles",
+    "fare"
+   ],
+   "additionalProperties": false
+  },
   "detector_benchmark": {
    "type": "array",
    "items": {
@@ -384,6 +402,7 @@
   "by_month",
   "by_hour",
   "scatter",
+  "largest",
   "detector_benchmark",
   "zone_flag_rates",
   "meter_formula",

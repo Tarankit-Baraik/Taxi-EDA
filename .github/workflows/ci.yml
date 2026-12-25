@@ -37,3 +37,6 @@ jobs:
           cache-dependency-path: web/package-lock.json
       - run: npm ci
       - run: npm run build
+      # Opens every page and works every control. The phone and desktop projects share these three engines.
+      - run: npx playwright install --with-deps firefox webkit
+      - run: npm test

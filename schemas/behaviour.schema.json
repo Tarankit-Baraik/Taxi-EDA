@@ -1,0 +1,214 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "behaviour",
+ "type": "object",
+ "properties": {
+  "learning": {
+   "type": "object",
+   "properties": {
+    "rounds": {
+     "type": "array",
+     "items": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "minItems": 14,
+     "maxItems": 14
+    },
+    "train": {
+     "type": "array",
+     "items": {
+      "type": "number",
+      "minimum": 0
+     },
+     "minItems": 14,
+     "maxItems": 14
+    },
+    "tune": {
+     "type": "array",
+     "items": {
+      "type": "number",
+      "minimum": 0
+     },
+     "minItems": 14,
+     "maxItems": 14
+    }
+   },
+   "required": [
+    "rounds",
+    "train",
+    "tune"
+   ],
+   "additionalProperties": false
+  },
+  "pdp": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "feature": {
+      "type": "string",
+      "minLength": 1
+     },
+     "label": {
+      "type": "string",
+      "minLength": 1
+     },
+     "x": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 21,
+      "maxItems": 21
+     },
+     "lines": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "number",
+        "minimum": 0
+       },
+       "minItems": 21,
+       "maxItems": 21
+      },
+      "minItems": 24,
+      "maxItems": 24
+     }
+    },
+    "required": [
+     "feature",
+     "label",
+     "x",
+     "lines"
+    ],
+    "additionalProperties": false
+   },
+   "minItems": 4,
+   "maxItems": 4
+  },
+  "whatif": {
+   "type": "object",
+   "properties": {
+    "zones": {
+     "type": "array",
+     "items": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 263
+     },
+     "minItems": 8,
+     "maxItems": 8
+    },
+    "days": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     },
+     "minItems": 2,
+     "maxItems": 2
+    },
+    "factors": {
+     "type": "array",
+     "items": {
+      "type": "number",
+      "minimum": 0
+     },
+     "minItems": 5,
+     "maxItems": 5
+    },
+    "pickups": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "array",
+        "items": {
+         "type": "array",
+         "items": {
+          "type": "array",
+          "items": {
+           "type": "number",
+           "minimum": 0
+          },
+          "minItems": 24,
+          "maxItems": 24
+         },
+         "minItems": 5,
+         "maxItems": 5
+        },
+        "minItems": 5,
+        "maxItems": 5
+       },
+       "minItems": 2,
+       "maxItems": 2
+      },
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "minItems": 8,
+     "maxItems": 8
+    }
+   },
+   "required": [
+    "zones",
+    "days",
+    "factors",
+    "pickups"
+   ],
+   "additionalProperties": false
+  },
+  "beeswarm": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "label": {
+      "type": "string",
+      "minLength": 1
+     },
+     "effect": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 260,
+      "maxItems": 260
+     },
+     "value_rank": {
+      "type": "array",
+      "items": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "minimum": 0,
+       "maximum": 1
+      },
+      "minItems": 260,
+      "maxItems": 260
+     }
+    },
+    "required": [
+     "label",
+     "effect",
+     "value_rank"
+    ],
+    "additionalProperties": false
+   },
+   "minItems": 8,
+   "maxItems": 8
+  }
+ },
+ "required": [
+  "learning",
+  "pdp",
+  "whatif",
+  "beeswarm"
+ ],
+ "additionalProperties": false
+}

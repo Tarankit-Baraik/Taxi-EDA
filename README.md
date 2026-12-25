@@ -21,6 +21,8 @@ Tested on November and December 2025. The model never trained on those months, a
   1-hour forecast by 28%.
 - **Stable over time.** In a monthly rolling backtest from April to December, WAPE stays between 14.4% and 16.3%.
 - **Honest uncertainty.** The 80% range covers 79% of test hours.
+- **Not far from the limit.** Riders arrive at random, so even a perfect forecast would miss about 9.9% of trips.
+  The best simple rival, a four-week average corrected by the last hour, misses 19.2%.
 
 ## Does cleaning help?
 
@@ -88,9 +90,12 @@ pytest
 cd web
 npm install
 npm run dev                 # http://localhost:5173
+npm run build
+npx playwright install firefox webkit
+npm test                    # opens every page in Chrome, Firefox and Safari's engine, and works every control
 ```
 
-`python -m taxi.pipeline --from forecast` restarts from a later stage: `data`, `anomaly`, `forecast` or `export`.
+`python -m taxi.pipeline --from forecast` restarts from a later stage: `data`, `anomaly`, `forecast`, `explore` or `export`.
 
 ## Limits
 

@@ -1,0 +1,114 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "flows",
+ "type": "object",
+ "properties": {
+  "periods": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "array",
+    "items": {
+     "type": "array",
+     "prefixItems": [
+      {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 263
+      },
+      {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 263
+      },
+      {
+       "type": "number",
+       "minimum": 0
+      }
+     ],
+     "minItems": 3,
+     "maxItems": 3
+    },
+    "minItems": 120,
+    "maxItems": 120
+   }
+  },
+  "same_zone_pct": {
+   "type": "number",
+   "minimum": 0,
+   "maximum": 100
+  },
+  "from_zone": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "array",
+    "items": {
+     "type": "array",
+     "prefixItems": [
+      {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 263
+      },
+      {
+       "type": "number",
+       "minimum": 0
+      }
+     ],
+     "minItems": 2,
+     "maxItems": 2
+    },
+    "minItems": 10,
+    "maxItems": 10
+   }
+  },
+  "balance": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "array",
+    "items": {
+     "type": "number"
+    },
+    "minItems": 263,
+    "maxItems": 263
+   }
+  },
+  "app_pct": {
+   "type": "object",
+   "properties": {
+    "month": {
+     "type": "array",
+     "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "minItems": 12,
+     "maxItems": 12
+    },
+    "hour": {
+     "type": "array",
+     "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "minItems": 24,
+     "maxItems": 24
+    }
+   },
+   "required": [
+    "month",
+    "hour"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "required": [
+  "periods",
+  "same_zone_pct",
+  "from_zone",
+  "balance",
+  "app_pct"
+ ],
+ "additionalProperties": false
+}

@@ -18,4 +18,5 @@ py_env_setup.txt
 
 # web build and deployment state
 web/dist/
+web/test-results/
 .vercel/
