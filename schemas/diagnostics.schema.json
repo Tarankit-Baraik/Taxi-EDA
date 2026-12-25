@@ -1,0 +1,245 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "diagnostics",
+ "type": "object",
+ "properties": {
+  "within": {
+   "type": "array",
+   "items": {
+    "type": "number",
+    "minimum": 0
+   },
+   "minItems": 37,
+   "maxItems": 37
+  },
+  "ecdf": {
+   "type": "object",
+   "properties": {
+    "naive": {
+     "type": "array",
+     "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "minItems": 37,
+     "maxItems": 37
+    },
+    "h24": {
+     "type": "array",
+     "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "minItems": 37,
+     "maxItems": 37
+    },
+    "h1": {
+     "type": "array",
+     "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "minItems": 37,
+     "maxItems": 37
+    }
+   },
+   "required": [
+    "naive",
+    "h24",
+    "h1"
+   ],
+   "additionalProperties": false
+  },
+  "calibration": {
+   "type": "object",
+   "properties": {
+    "h1": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "minimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "minItems": 20,
+     "maxItems": 20
+    },
+    "h24": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "minimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "minItems": 20,
+     "maxItems": 20
+    }
+   },
+   "required": [
+    "h1",
+    "h24"
+   ],
+   "additionalProperties": false
+  },
+  "residuals": {
+   "type": "object",
+   "properties": {
+    "predicted": {
+     "type": "array",
+     "items": {
+      "type": "number",
+      "minimum": 0
+     },
+     "minItems": 900,
+     "maxItems": 900
+    },
+    "error": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     },
+     "minItems": 900,
+     "maxItems": 900
+    },
+    "inside": {
+     "type": "array",
+     "items": {
+      "enum": [
+       0,
+       1
+      ]
+     },
+     "minItems": 900,
+     "maxItems": 900
+    }
+   },
+   "required": [
+    "predicted",
+    "error",
+    "inside"
+   ],
+   "additionalProperties": false
+  },
+  "rivals": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "wape": {
+      "type": "number",
+      "minimum": 0
+     }
+    },
+    "required": [
+     "name",
+     "wape"
+    ],
+    "additionalProperties": false
+   },
+   "minItems": 2,
+   "maxItems": 20
+  },
+  "luck": {
+   "type": "object",
+   "properties": {
+    "all": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 100
+    },
+    "tiers": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "zones": {
+        "type": "integer",
+        "minimum": 1
+       },
+       "miss": {
+        "type": "number",
+        "minimum": 0
+       },
+       "luck": {
+        "type": "number",
+        "minimum": 0
+       }
+      },
+      "required": [
+       "name",
+       "zones",
+       "miss",
+       "luck"
+      ],
+      "additionalProperties": false
+     },
+     "minItems": 3,
+     "maxItems": 3
+    }
+   },
+   "required": [
+    "all",
+    "tiers"
+   ],
+   "additionalProperties": false
+  },
+  "days": {
+   "type": "object",
+   "properties": {
+    "start": {
+     "type": "string"
+    },
+    "h1": {
+     "type": "array",
+     "items": {
+      "type": "number",
+      "minimum": 0
+     },
+     "minItems": 61,
+     "maxItems": 61
+    },
+    "naive": {
+     "type": "array",
+     "items": {
+      "type": "number",
+      "minimum": 0
+     },
+     "minItems": 61,
+     "maxItems": 61
+    }
+   },
+   "required": [
+    "start",
+    "h1",
+    "naive"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "required": [
+  "within",
+  "ecdf",
+  "calibration",
+  "residuals",
+  "rivals",
+  "luck",
+  "days"
+ ],
+ "additionalProperties": false
+}

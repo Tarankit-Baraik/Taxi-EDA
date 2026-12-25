@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head><!--head-->
+  <title>Method: the road from receipt to forecast</title>
+  <meta name="description" content="How 48.7 million New York taxi records become an hourly forecast, step by step, and what to keep in mind when reading it.">
+  <script type="module" src="/src/method.ts"></script>
+</head>
+<body>
+  <!--header-->
+  <main id="main">
+    <section class="chapter" style="--orb-right: 10%; --orb-bottom: 50%">
+      <div><h1>The road from receipt to forecast</h1>
+        <p>Seven stops, from raw receipts to the map you can explore. Nothing on the way looks into the future.</p></div>
+      <!--skyline 5850-->
+    </section>
+
+    <section class="avenue">
+      <div class="road" aria-hidden="true"><svg viewBox="0 0 44 92"><use href="/art/steps.svg#cab"/></svg></div>
+      <ol>
+        <li><svg viewBox="0 0 320 200" aria-hidden="true"><use href="/art/steps.svg#collect"/></svg>
+          <div><h2>Collect twelve files</h2><p>The city’s Taxi and Limousine Commission publishes every yellow cab trip. For 2025 that is 48.7 million records. A file with a missing column or an unknown zone stops the whole line.</p></div></li>
+        <li><svg viewBox="0 0 320 200" aria-hidden="true"><use href="/art/steps.svg#check"/></svg>
+          <div><h2>Check every record</h2><p>Twelve checks look for refunds, lost distances, GPS jumps and fares that do not match the meter. Each trip is held against others on the same route.</p></div></li>
+        <li><svg viewBox="0 0 320 200" aria-hidden="true"><use href="/art/steps.svg#count"/></svg>
+          <div><h2>Count the pickups</h2><p>Records become pickups per zone and hour. Only refund copies and trips that never moved are left out, because a real ride with a broken meter is still a ride.</p></div></li>
+        <li><svg viewBox="0 0 320 200" aria-hidden="true"><use href="/art/steps.svg#describe"/></svg>
+          <div><h2>Describe each hour</h2><p>Every zone and hour gets 27 clues: recent pickups, past weeks, nearby zones, the calendar. All of them are known before the hour begins.</p></div></li>
+        <li><svg viewBox="0 0 320 200" aria-hidden="true"><use href="/art/steps.svg#train"/></svg>
+          <div><h2>Grow the trees</h2><p>1,373 small decision trees work in a row, and each one corrects what the earlier ones got wrong. A second model with 305 trees looks 24 hours ahead.</p></div></li>
+        <li><svg viewBox="0 0 320 200" aria-hidden="true"><use href="/art/steps.svg#test"/></svg>
+          <div><h2>Test on unseen months</h2><p>No setting was chosen on November or December. Those two months are the exam, and every headline score comes from them.</p></div></li>
+        <li><svg viewBox="0 0 320 200" aria-hidden="true"><use href="/art/steps.svg#publish"/></svg>
+          <div><h2>Put it on the map</h2><p>Every hour of 2025 is one tap away, with what happened next to what the model expected.</p></div></li>
+      </ol>
+    </section>
+
+    <section class="study" id="split">
+      <div class="lead"><h2>One year, four jobs</h2><p>Time only runs forwards here. The model studies, picks its settings, learns its own doubt and then sits the exam, in that order.</p></div>
+      <div class="year-split" id="split-bar" aria-hidden="true"></div>
+      <dl class="facts" id="split-list"></dl>
+    </section>
+
+    <section class="study airy" id="engine">
+      <div class="lead"><h2>Under the hood</h2><p>Five stops, one direction of travel. The heavy work is done before you arrive, so the map answers at once.</p></div>
+      <ol class="line">
+        <li><b>Receipts</b><span>Twelve Parquet files, 48.7 million rows</span></li>
+        <li><b>DuckDB</b><span>Checks every record and counts pickups</span></li>
+        <li><b>XGBoost</b><span>Two forecasts, each with an 80% range</span></li>
+        <li><b>365 days</b><span>One small file for each, about 42 kB</span></li>
+        <li><b>Your screen</b><span>TypeScript and canvas draw the city</span></li>
+      </ol>
+      <dl class="kpis" id="engine-facts">
+        <div><dt>to forecast one hour for the whole city</dt><dd>9 ms</dd></div>
+        <div><dt>from raw files to finished site data, on one laptop</dt><dd>16 min</dd></div>
+        <div><dt>automatic tests, one of them hunting for leaks from the future</dt><dd>64</dd></div>
+      </dl>
+      <p class="readout" id="build"></p>
+    </section>
+
+    <section class="study airy" id="limits">
+      <div class="lead"><h2>Where it still falls short</h2><p>A forecast earns trust by naming its blind spots.</p></div>
+      <dl class="facts wide" id="notes"></dl>
+    </section>
+
+    <section class="study airy" id="ahead">
+      <div class="lead"><h2>Stops still to be built</h2><p>The line does not end here.</p></div>
+      <ol class="line planned">
+        <li><b>Weather and events</b><span>Rain, snow, concerts and games</span></li>
+        <li><b>More years</b><span>So a holiday is no longer a surprise</span></li>
+        <li><b>A live feed</b><span>The last hour, as it ends</span></li>
+        <li><b>App rides</b><span>The trips yellow cabs never see</span></li>
+        <li><b>Honest holidays</b><span>Wider ranges on unusual days</span></li>
+      </ol>
+    </section>
+
+    <section class="chapter last" style="--orb-right: 44%; --orb-bottom: 22%">
+      <div class="next"><span>End of the line</span> <a href="/">Back to the map</a></div>
+      <!--skyline 4310-->
+    </section>
+  </main>
+  <!--footer-->
+</body>
+</html>

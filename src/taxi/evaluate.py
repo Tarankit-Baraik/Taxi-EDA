@@ -1,6 +1,7 @@
 """Forecast metrics, uncertainty around them, and a fleet-placement simulation."""
 
 import numpy as np
+from scipy.special import gammaln
 
 TIERS = {"Busy (50+ per hour)": (50, np.inf), "Medium (5-50)": (5, 50), "Quiet (under 5)": (0, 5)}
 
@@ -50,6 +51,13 @@ def bootstrap_difference(y, a, b, day: np.ndarray, rng: np.random.Generator, n: 
         k: {"diff": float(point[k]), "low": float(np.quantile(v, 0.025)), "high": float(np.quantile(v, 0.975))}
         for k, v in {"rmse": rmse, "mae": mae}.items()
     }
+
+
+def poisson_miss(rate: np.ndarray) -> np.ndarray:
+    """Expected absolute miss of a forecast that knows the true rate, when riders arrive at random."""
+    rate = np.maximum(np.asarray(rate, dtype=float), 1e-9)
+    k = np.floor(rate)
+    return 2 * np.exp((k + 1) * np.log(rate) - rate - gammaln(k + 1))
 
 
 def unserved_share(y: np.ndarray, p: np.ndarray) -> float:

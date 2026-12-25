@@ -28,6 +28,13 @@ def test_bootstrap_finds_a_real_difference_and_ignores_a_tie():
     assert tie["mae"] == {"diff": 0, "low": 0, "high": 0}
 
 
+def test_poisson_miss_matches_a_simulation():
+    rng = np.random.default_rng(0)
+    rate = np.array([0.3, 2.5, 40.0])
+    simulated = np.abs(rng.poisson(rate, (200_000, 3)) - rate).mean(axis=0)
+    assert evaluate.poisson_miss(rate) == pytest.approx(simulated, rel=0.01)
+
+
 def test_perfect_placement_serves_everyone():
     y = np.array([[4.0, 0.0], [6.0, 5.0]])
     assert evaluate.unserved_share(y, y) == pytest.approx(0)

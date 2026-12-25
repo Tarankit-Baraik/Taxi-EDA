@@ -1,0 +1,133 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "rhythms",
+ "type": "object",
+ "properties": {
+  "explained_pct": {
+   "type": "array",
+   "items": {
+    "type": "number",
+    "minimum": 0,
+    "maximum": 100
+   },
+   "minItems": 2,
+   "maxItems": 2
+  },
+  "groups": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "minLength": 1
+     },
+     "zones": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "pickup_share": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "weekday": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 100
+      },
+      "minItems": 24,
+      "maxItems": 24
+     },
+     "weekend": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 100
+      },
+      "minItems": 24,
+      "maxItems": 24
+     }
+    },
+    "required": [
+     "name",
+     "zones",
+     "pickup_share",
+     "weekday",
+     "weekend"
+    ],
+    "additionalProperties": false
+   },
+   "minItems": 4,
+   "maxItems": 4
+  },
+  "zones": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 263
+     },
+     "group": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3
+     },
+     "x": {
+      "type": "number"
+     },
+     "y": {
+      "type": "number"
+     },
+     "peak": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 23
+     }
+    },
+    "required": [
+     "id",
+     "group",
+     "x",
+     "y",
+     "peak"
+    ],
+    "additionalProperties": false
+   },
+   "minItems": 50
+  },
+  "timetable_pct": {
+   "type": "object",
+   "properties": {
+    "zone": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 100
+    },
+    "zone_and_hour": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 100
+    }
+   },
+   "required": [
+    "zone",
+    "zone_and_hour"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "required": [
+  "explained_pct",
+  "groups",
+  "zones",
+  "timetable_pct"
+ ],
+ "additionalProperties": false
+}

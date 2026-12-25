@@ -1,0 +1,109 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "economy",
+ "type": "object",
+ "properties": {
+  "mph": {
+   "type": "object",
+   "properties": {
+    "weekday": {
+     "type": "array",
+     "items": {
+      "type": "number",
+      "minimum": 0
+     },
+     "minItems": 24,
+     "maxItems": 24
+    },
+    "weekend": {
+     "type": "array",
+     "items": {
+      "type": "number",
+      "minimum": 0
+     },
+     "minItems": 24,
+     "maxItems": 24
+    }
+   },
+   "required": [
+    "weekday",
+    "weekend"
+   ],
+   "additionalProperties": false
+  },
+  "fare_per_hour": {
+   "type": "array",
+   "items": {
+    "type": "number",
+    "minimum": 0
+   },
+   "minItems": 24,
+   "maxItems": 24
+  },
+  "jfk_to_midtown_minutes": {
+   "type": "array",
+   "items": {
+    "type": "number",
+    "minimum": 0
+   },
+   "minItems": 24,
+   "maxItems": 24
+  },
+  "receipt": {
+   "type": "object",
+   "properties": {
+    "lines": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "prefixItems": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "number",
+        "minimum": 0
+       }
+      ],
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "minItems": 3,
+     "maxItems": 12
+    },
+    "total": {
+     "type": "number",
+     "minimum": 0
+    },
+    "miles": {
+     "type": "number",
+     "minimum": 0
+    },
+    "minutes": {
+     "type": "number",
+     "minimum": 0
+    }
+   },
+   "required": [
+    "lines",
+    "total",
+    "miles",
+    "minutes"
+   ],
+   "additionalProperties": false
+  },
+  "congestion_fee_pct": {
+   "type": "number",
+   "minimum": 0,
+   "maximum": 100
+  }
+ },
+ "required": [
+  "mph",
+  "fare_per_hour",
+  "jfk_to_midtown_minutes",
+  "receipt",
+  "congestion_fee_pct"
+ ],
+ "additionalProperties": false
+}

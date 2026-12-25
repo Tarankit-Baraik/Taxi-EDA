@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head><!--head-->
+  <title>Forecast: how close the predictions come</title>
+  <meta name="description" content="Hourly taxi forecasts for New York's zones next to what happened, with every error shown by month, hour and place.">
+  <script type="module" src="/src/forecast.ts"></script>
+</head>
+<body>
+  <!--header-->
+  <main id="main">
+    <section class="chapter" style="--orb-right: 12%; --orb-bottom: 62%">
+      <div><h1>Half the error of last week’s numbers</h1>
+        <p>In a city this steady, repeating last week is already a strong guess. On two months it had never seen, the model cut that guess’s error in half.</p></div>
+      <!--skyline 3050-->
+    </section>
+    <dl class="kpis" id="kpis"></dl>
+    <nav class="jumps" aria-label="On this page">
+      <a href="#report">Report card</a> <a href="#explorer">One zone</a> <a href="#curb">Riders left behind</a> <a href="#rivals">Perfection</a> <a href="#months">Month by month</a>
+      <a href="#hours">Hour by hour</a> <a href="#places">Place by place</a> <a href="#trust">Trust</a> <a href="#compare">Clean or raw</a>
+    </nav>
+
+    <section class="study" id="report">
+      <div class="lead"><h2>The report card</h2><p id="report-text"></p></div>
+      <div id="report-table" style="--room:199px;--room-phone:330px" class="table"></div>
+    </section>
+
+    <section class="study" id="explorer">
+      <div class="lead"><h2>Follow one zone</h2><p>Pick a neighbourhood and ride along through the last two months of the year. Thanksgiving week is where habit falls apart.</p></div>
+      <form class="controls">
+        <label class="grow">Zone <select id="zone"></select></label>
+        <label>Period <select id="range">
+          <option value="2025-11-17,2025-11-23">Ordinary week, Nov 17–23</option>
+          <option value="2025-11-24,2025-11-30">Thanksgiving week</option>
+          <option value="2025-12-22,2025-12-28">Christmas week</option>
+          <option value="2025-11-01,2025-11-30">November</option>
+          <option value="2025-12-01,2025-12-31">December</option>
+          <option value="2025-11-01,2025-12-31">Both months</option>
+        </select></label>
+        <fieldset class="field"><legend>Forecast made</legend><div class="seg">
+          <label><input type="radio" name="horizon" value="h1" checked><span>1 hour ahead</span></label>
+          <label><input type="radio" name="horizon" value="h24"><span>24 hours ahead</span></label></div></fieldset>
+        <label class="check"><input type="checkbox" id="show-naive" checked> Last week</label>
+        <label class="check"><input type="checkbox" id="show-band" checked> 80% range</label>
+      </form>
+      <div class="plate"><div id="series" class="chart"></div></div>
+      <p class="readout" id="series-text" aria-live="polite"></p>
+      <details id="series-details"><summary>Show this period as a table</summary><div id="series-table" class="table"></div></details>
+    </section>
+
+    <section class="study" id="curb">
+      <div class="lead"><h2>Riders left at the curb</h2><p>Send out one cab for every rider and park them where each forecast says. Of every hundred riders, this many still find an empty street.</p></div>
+      <div class="curb" id="curb-crowds" style="--room:362px;--room-phone:396px"></div>
+      <p class="readout" id="curb-text"></p>
+    </section>
+
+    <section class="study" id="rivals">
+      <div class="lead"><h2>What would a perfect forecast miss?</h2><p id="rivals-text"></p></div>
+      <div class="pair">
+        <div class="plate"><div class="bars" id="rivals-bars" style="--room:327px;--room-phone:474px"></div><p class="note" id="rivals-note"></p></div>
+        <div class="plate"><h3>Chance and error, by kind of street</h3><p class="note">Share of trips missed, one hour ahead.</p><div id="luck" class="chart short"></div></div>
+      </div>
+      <p class="readout" id="luck-text"></p>
+    </section>
+
+    <section class="study" id="months">
+      <div class="lead"><h2>It holds up month after month</h2><p id="months-text"></p></div>
+      <div class="pair">
+        <div class="plate"><h3>Trips missed in each month</h3><div id="months-chart" class="chart"></div></div>
+        <div class="plate"><h3>How often is it close?</h3><p class="note" id="close-text"></p><div id="close" class="chart"></div></div>
+      </div>
+      <div class="plate under"><h3>Every day of the exam</h3><p class="note" id="days-text"></p><div id="days-chart" class="chart short"></div></div>
+      <details><summary>Show months as a table</summary><div id="months-table" class="table"></div></details>
+    </section>
+
+    <section class="study" id="hours">
+      <div class="lead"><h2>When it is wrong</h2><p>Two months folded into one week. Each cell gathers every matching hour of November and December.</p></div>
+      <form class="controls">
+        <label>Area <select id="area"></select></label>
+        <fieldset class="field"><legend>Show</legend><div class="seg">
+          <label><input type="radio" name="measure" value="bias_pct" checked><span>Too many or too few</span></label>
+          <label><input type="radio" name="measure" value="wape"><span>Size of error</span></label></div></fieldset>
+        <fieldset class="field"><legend>Forecast made</legend><div class="seg">
+          <label><input type="radio" name="ahead" value="h1" checked><span>1 hour ahead</span></label>
+          <label><input type="radio" name="ahead" value="h24"><span>24 hours ahead</span></label></div></fieldset>
+      </form>
+      <div class="plate"><div id="hours-chart" class="chart"></div></div>
+      <p class="readout" id="hours-text" aria-live="polite"></p>
+      <details><summary>Show as a table</summary><div id="hours-table" class="table"></div></details>
+    </section>
+
+    <section class="study" id="places">
+      <div class="lead"><h2>Easy in Midtown, hard at the edges</h2><p id="places-text"></p></div>
+      <div class="plate"><h3>Trips missed as a share of all trips</h3><div id="places-chart" class="chart tall"></div></div>
+      <details><summary>Show as a table</summary><div id="places-table" class="table"></div></details>
+    </section>
+
+    <section class="study" id="trust">
+      <div class="lead"><h2>Can you trust the number?</h2><p id="trust-text"></p></div>
+      <div class="pair">
+        <div class="plate"><h3>Forecasts against reality</h3><p class="note">Hours sorted into 20 groups, from quiet to busy. On the line, the forecast is right on average.</p><div id="calibration" class="chart"></div></div>
+        <div class="plate"><h3>Single misses in busy zones</h3><p class="note">900 sampled hours. The busier the hour, the larger the miss, so the range widens with it.</p><div id="residuals" class="chart"></div></div>
+      </div>
+      <p class="readout" id="trust-more"></p>
+      <details><summary>Show the range as a table</summary><div id="trust-table" class="table"></div></details>
+    </section>
+
+    <section class="study" id="compare">
+      <div class="lead"><h2>Does cleaning the data help?</h2><p id="compare-text"></p></div>
+      <form class="controls">
+        <label>Measure <select id="metric">
+          <option value="rmse">Big misses (RMSE), in trips</option><option value="mae">Average miss (MAE), in trips</option><option value="wape">Trips missed (WAPE), in %</option><option value="smape">Relative miss (sMAPE), in %</option>
+        </select></label>
+        <label>Score against <select id="truth"><option value="arms">Corrected pickups</option><option value="arms_vs_all_records">Every raw record</option></select></label>
+      </form>
+      <div class="plate bars wide" id="compare-bars" style="--room:259px;--room-phone:287px"></div>
+      <p class="readout" id="compare-note"></p>
+      <details><summary>Show all measures as a table</summary><div id="compare-table" class="table"></div><div id="gain-table" class="table"></div></details>
+    </section>
+
+    <p class="next"><span>Next stop</span> <a href="/method/">How was all of this made?</a></p>
+  </main>
+  <!--footer-->
+</body>
+</html>

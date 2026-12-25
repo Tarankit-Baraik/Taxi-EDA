@@ -58,6 +58,20 @@ The two clock-change hours are left out of fitting and scoring.
 | Thanksgiving | 99.7% | 49.3% | 26.2% |
 | Christmas Day | 161.7% | 58.9% | 27.7% |
 
+| WAPE of simpler forecasts, same test hours | |
+|---|---:|
+| Same hour last week | 30.9% |
+| Same hour yesterday | 30.8% |
+| Average of four weeks | 26.5% |
+| The hour before | 26.1% |
+| Linear Poisson model, same inputs | 19.3% |
+| Average of four weeks, scaled to the last hour | 19.2% |
+| This model, 1 hour ahead | 15.8% |
+| Perfect forecast, if arrivals are Poisson | 9.9% |
+
+The last row is an estimate. It assumes that arrivals are independent and that the model's forecast is close to the
+true rate. The linear model is fitted on every third training hour.
+
 The 80% range covers 79.0% of test hours at 1 hour and 78.0% at 24 hours. It is too
 narrow in busy zones (77.5% and 72.9%) and on federal holidays (75.6% and 71.5%).
 

@@ -13,6 +13,7 @@ pytestmark = pytest.mark.skipif(not (WEB_DATA / "manifest.json").exists(), reaso
 FIRST_LOAD = [
     "zones.json", "zones.geojson", "benchmark.json", "eda.json", "anomalies.json", "attribution.json",
     "backtest.json", "error_heatmap.json", "manifest.json", "map/2025-11-19.json", "series/161.json",
+    "year.json", "rhythms.json", "flows.json", "economy.json", "diagnostics.json", "behaviour.json",
 ]
 
 
@@ -83,6 +84,27 @@ def test_benchmark_can_be_recomputed_from_the_series_files():
 def test_pickups_are_conserved():
     total = sum(sum(map(sum, json.loads(p.read_text())["actual"])) for p in (WEB_DATA / "map").glob("*.json"))
     assert total == read("eda.json")["total_pickups"]
+
+
+def test_extra_views_agree_with_the_scored_results():
+    year = read("year.json")
+    assert sum(year["pickups"]) == read("eda.json")["total_pickups"]
+    for m in year["moments"]:
+        date, hour = m["time"].split("T")
+        actual = read(f"map/{date}.json")["actual"][int(hour)]
+        assert (actual[m["zone"] - 1], sum(actual)) == (m["pickups"], m["city"])
+    behaviour, answers = read("behaviour.json"), read("behaviour.json")["whatif"]
+    # With nothing changed, the what-if answer is the published forecast.
+    day = read("map/2025-11-19.json")["h1"]
+    zone = answers["zones"].index(161)
+    assert answers["pickups"][zone][0][0][2][2] == pytest.approx([row[160] / 10 for row in day], abs=0.51)
+    diagnostics, scores = read("diagnostics.json"), read("benchmark.json")["horizons"]
+    assert [diagnostics["rivals"][i]["wape"] for i in (0, -1)] == pytest.approx([scores[k]["wape"] for k in ("naive", "h1")], abs=0.06)
+    # Every trip leaves one zone and arrives in another, so gains and losses cancel out.
+    assert all(abs(sum(net)) < 20 for net in read("flows.json")["balance"].values())
+    receipt = read("economy.json")["receipt"]
+    assert sum(amount for _, amount in receipt["lines"]) == pytest.approx(receipt["total"], abs=0.1)
+    assert behaviour["learning"]["tune"][-1] == pytest.approx(read("benchmark.json")["search"][0]["tuning_rmse"], rel=0.01)
 
 
 def test_size_budget():

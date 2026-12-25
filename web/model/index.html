@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head><!--head-->
+  <title>Model: what the taxi forecast listens to</title>
+  <meta name="description" content="Change the inputs of the taxi forecast yourself, and see which of them matter, how they act and how the model was tuned.">
+  <script type="module" src="/src/model.ts"></script>
+</head>
+<body>
+  <!--header-->
+  <main id="main">
+    <section class="chapter" style="--orb-right: 40%; --orb-bottom: 40%">
+      <div><h1>What the forecast listens to</h1>
+        <p>Mostly to memory. Past weeks set the rhythm, and the last hour corrects it.</p></div>
+      <!--skyline 3600-->
+    </section>
+
+    <section class="study" id="whatif">
+      <div class="lead"><h2>Rewrite the last hour</h2><p>These are real November days. Change what the model saw just before each hour, and watch it change its mind.</p></div>
+      <form class="controls">
+        <label>Zone <select id="zone"></select></label>
+        <fieldset class="field"><legend>Day</legend><div class="seg" id="day" style="--room:44px;--room-phone:46px"></div></fieldset>
+        <label class="slide"><span>Pickups in the last hour: <output for="recent"></output></span><input type="range" id="recent" min="0" max="4" value="4"></label>
+        <label class="slide"><span>Same hour in past weeks: <output for="habit"></output></span><input type="range" id="habit" min="0" max="4" value="2"></label>
+        <label class="check"><input type="checkbox" id="holiday"> Make it a holiday</label>
+      </form>
+      <div class="plate"><div id="whatif-chart" class="chart"></div></div>
+      <p class="readout" id="whatif-text" aria-live="polite"></p>
+      <details><summary>Show as a table</summary><div id="whatif-table" class="table"></div></details>
+    </section>
+
+    <section class="study" id="clues">
+      <div class="lead"><h2>27 clues, all known before the hour begins</h2><p>The rival to beat is a habit: copy the same hour from last week. The model, a chain of decision trees built for counting (XGBoost, Poisson), weighs these clues instead.</p></div>
+      <dl class="facts clues">
+        <div><dt><b>3</b> The last hours</dt><dd>Pickups one hour, two hours and one day ago.</dd></div>
+        <div><dt><b>3</b> The same hour before</dt><dd>One week ago, two weeks ago, and the average of four.</dd></div>
+        <div><dt><b>6</b> The recent trend</dt><dd>The average and the swing of three hours, a day and a week.</dd></div>
+        <div><dt><b>1</b> The neighbours</dt><dd>How busy the zones next door just were.</dd></div>
+        <div><dt><b>2</b> The whole city</dt><dd>Its level now, and against last week.</dd></div>
+        <div><dt><b>7</b> The clock and calendar</dt><dd>Hour, weekday, weekend, holiday, and the days around one.</dd></div>
+        <div><dt><b>5</b> The place</dt><dd>Its usual level, where it lies, Manhattan or not, airport or not.</dd></div>
+        <div><dt><b>0</b> The month</dt><dd>Tried and dropped. Trained on January to September, the model had never met an October, and stumbled.</dd></div>
+      </dl>
+    </section>
+
+    <section class="study" id="inputs">
+      <div class="lead"><h2>Two clues do most of the work</h2><p>The four-week average of the same hour, and the pickups one hour ago. Together they move the forecast far more than all the rest.</p></div>
+      <form class="controls"><label class="grow">Show <select id="scope"></select></label></form>
+      <div class="pair">
+        <div class="plate bars" id="inputs-bars" style="--room:0px;--room-phone:616px"></div>
+        <div class="plate"><h3>The same inputs, forecast by forecast</h3><p class="note">Each dot is one zone and hour. Yellow means a high value of that input, pink and red a low one.</p><div id="swarm" class="chart"></div></div>
+      </div>
+      <details><summary>Show all inputs as a table</summary><div id="inputs-table" class="table"></div></details>
+    </section>
+
+    <section class="study" id="shape">
+      <div class="lead"><h2>It trusts a high number only so far</h2><p>One input climbs while the rest stay as they were. Each thin line is a busy zone and hour, the thick one is their average.</p></div>
+      <form class="controls"><fieldset class="seg wrap" id="feature"><legend class="sr">Input</legend></fieldset></form>
+      <div class="plate"><div id="shape-chart" class="chart"></div></div>
+      <p class="readout" id="shape-text" aria-live="polite"></p>
+    </section>
+
+    <section class="study" id="single">
+      <div class="lead"><h2>One forecast, step by step</h2><p>The model starts from a typical hour and reasons its way to a number. Yellow steps raise it, pink steps lower it.</p></div>
+      <form class="controls"><label class="grow">Moment <select id="case"></select></label></form>
+      <div class="plate"><div id="single-chart" class="chart tall"></div></div>
+      <p class="readout" id="single-text" aria-live="polite"></p>
+      <details><summary>Show as a table</summary><div id="single-table" class="table"></div></details>
+    </section>
+
+    <section class="study" id="training">
+      <div class="lead"><h2>Twelve contenders, one winner</h2><p>They competed on the first half of October, well before the months that decide the final score.</p></div>
+      <div class="pair">
+        <div class="plate"><h3>Learning, tree by tree</h3><p class="note" id="learning-text"></p><div id="learning" class="chart"></div></div>
+        <div class="plate"><h3>What each group of clues is worth</h3><p class="note" id="ablation-text"></p><div id="ablation" class="chart"></div></div>
+      </div>
+      <div class="plate under"><h3>Every contender</h3><p class="note">Each line is one set of settings. The yellow one had the lowest error and became the model.</p><div id="search" class="chart"></div></div>
+      <details><summary>Show the trials as a table</summary><div id="search-table" class="table"></div></details>
+    </section>
+
+    <p class="next"><span>Next stop</span> <a href="/forecast/">So how close does it come?</a></p>
+  </main>
+  <!--footer-->
+</body>
+</html>
