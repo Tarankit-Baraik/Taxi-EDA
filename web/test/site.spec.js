@@ -2,13 +2,16 @@ import { test as base, expect } from "@playwright/test";
 
 const PAGES = ["/", "/patterns/", "/records/", "/model/", "/forecast/", "/method/"];
 
+// Safari refuses to prefetch over plain http, which only a local test uses.
+// Firefox reports the fade between pages as an error when it skips it because the new page is still hidden.
+const HARMLESS = /^Prefetch request denied|Skipped ViewTransition due to document being hidden/;
+
 /** Any script error or missing file fails the test it happens in. */
 const test = base.extend({
   page: async ({ page }, use) => {
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
-    // Safari refuses to prefetch over plain http, which only a local test uses.
-    page.on("console", (m) => m.type() === "error" && !m.text().startsWith("Prefetch request denied") && errors.push(m.text()));
+    page.on("console", (m) => m.type() === "error" && !HARMLESS.test(m.text()) && errors.push(m.text()));
     await use(page);
     expect(errors).toEqual([]);
   },
@@ -123,7 +126,7 @@ test("every jump link lands on its heading", async ({ page }) => {
 });
 
 test("the theme stays when the page changes", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/", { waitUntil: "networkidle" }); // leaving during a download would log a network error
   const root = page.locator("html"), before = await root.getAttribute("data-theme"), theme = before === "dark" ? "light" : "dark";
   await page.evaluate(() => { for (let i = 0; i < 3; i++) document.querySelector(".daynight").click(); });
   await expect(root).toHaveAttribute("data-theme", theme);
