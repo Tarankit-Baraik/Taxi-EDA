@@ -174,10 +174,10 @@ flowchart LR
   A["TLC trip records<br/>48.7M rows, 12 files"] --> B["Data contract<br/>and 12 checks"] --> C[("Demand grid<br/>263 zones × 8,760 hours")]
   C --> D["27 inputs known<br/>before the hour"] --> E["XGBoost<br/>1 and 24 hours ahead"] --> F["Validated JSON,<br/>static dashboard"]
   %% Invisible node: keeps the last box clear of the zoom buttons GitHub draws on diagrams.
-  F ~~~ G[" "]
+  F ~~~ G["zoom"]
   classDef key fill:#ffdf00,stroke:#b57800,color:#000000
   class E,F key
-  style G fill:transparent,stroke:transparent
+  style G fill:transparent,stroke:transparent,color:transparent
 ```
 
 <table>
